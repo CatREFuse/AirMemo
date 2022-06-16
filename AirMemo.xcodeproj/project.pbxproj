@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C751F02A285B0FDA00FF197A /* CardStackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C751F029285B0FDA00FF197A /* CardStackView.swift */; };
+		C751F02B285B0FDA00FF197A /* CardStackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C751F029285B0FDA00FF197A /* CardStackView.swift */; };
+		C75C95A5285B05F600A24FD7 /* Vibration.swift in Sources */ = {isa = PBXBuildFile; fileRef = C75C95A4285B05F600A24FD7 /* Vibration.swift */; };
 		C79364A228587C5C0072AB9C /* Tests_iOS.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79364A128587C5C0072AB9C /* Tests_iOS.swift */; };
 		C79364A428587C5C0072AB9C /* Tests_iOSLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79364A328587C5C0072AB9C /* Tests_iOSLaunchTests.swift */; };
 		C79364AE28587C5C0072AB9C /* Tests_macOS.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79364AD28587C5C0072AB9C /* Tests_macOS.swift */; };
@@ -17,6 +20,18 @@
 		C79364B428587C5C0072AB9C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C793648A28587C5B0072AB9C /* ContentView.swift */; };
 		C79364B528587C5C0072AB9C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C793648B28587C5B0072AB9C /* Assets.xcassets */; };
 		C79364B628587C5C0072AB9C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C793648B28587C5B0072AB9C /* Assets.xcassets */; };
+		C79364C628587E1A0072AB9C /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79364C528587E1A0072AB9C /* HomeView.swift */; };
+		C79364C728587E1A0072AB9C /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79364C528587E1A0072AB9C /* HomeView.swift */; };
+		C79364C92858866C0072AB9C /* HeroItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79364C82858866C0072AB9C /* HeroItemView.swift */; };
+		C79364CA2858866C0072AB9C /* HeroItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79364C82858866C0072AB9C /* HeroItemView.swift */; };
+		C79772502858919A0068BBC2 /* HeroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C797724F2858919A0068BBC2 /* HeroView.swift */; };
+		C79772512858919A0068BBC2 /* HeroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C797724F2858919A0068BBC2 /* HeroView.swift */; };
+		C79772532858AB630068BBC2 /* TaskItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79772522858AB630068BBC2 /* TaskItemView.swift */; };
+		C79772542858AB630068BBC2 /* TaskItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79772522858AB630068BBC2 /* TaskItemView.swift */; };
+		C79772562858AFD80068BBC2 /* CardStackMiniView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79772552858AFD80068BBC2 /* CardStackMiniView.swift */; };
+		C79772572858AFD80068BBC2 /* CardStackMiniView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79772552858AFD80068BBC2 /* CardStackMiniView.swift */; };
+		C797725A2858BE530068BBC2 /* FlashCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79772592858BE530068BBC2 /* FlashCardView.swift */; };
+		C797725B2858BE530068BBC2 /* FlashCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79772592858BE530068BBC2 /* FlashCardView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -37,6 +52,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		C751F029285B0FDA00FF197A /* CardStackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStackView.swift; sourceTree = "<group>"; };
+		C75C95A4285B05F600A24FD7 /* Vibration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vibration.swift; sourceTree = "<group>"; };
 		C793648928587C5B0072AB9C /* AirMemoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirMemoApp.swift; sourceTree = "<group>"; };
 		C793648A28587C5B0072AB9C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		C793648B28587C5B0072AB9C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -49,6 +66,12 @@
 		C79364A928587C5C0072AB9C /* Tests macOS.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Tests macOS.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		C79364AD28587C5C0072AB9C /* Tests_macOS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests_macOS.swift; sourceTree = "<group>"; };
 		C79364AF28587C5C0072AB9C /* Tests_macOSLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests_macOSLaunchTests.swift; sourceTree = "<group>"; };
+		C79364C528587E1A0072AB9C /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		C79364C82858866C0072AB9C /* HeroItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroItemView.swift; sourceTree = "<group>"; };
+		C797724F2858919A0068BBC2 /* HeroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroView.swift; sourceTree = "<group>"; };
+		C79772522858AB630068BBC2 /* TaskItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskItemView.swift; sourceTree = "<group>"; };
+		C79772552858AFD80068BBC2 /* CardStackMiniView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStackMiniView.swift; sourceTree = "<group>"; };
+		C79772592858BE530068BBC2 /* FlashCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashCardView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -83,6 +106,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		C75C95A3285B05CE00A24FD7 /* UX Utils */ = {
+			isa = PBXGroup;
+			children = (
+				C75C95A4285B05F600A24FD7 /* Vibration.swift */,
+			);
+			path = "UX Utils";
+			sourceTree = "<group>";
+		};
 		C793648328587C5A0072AB9C = {
 			isa = PBXGroup;
 			children = (
@@ -99,6 +130,10 @@
 			children = (
 				C793648928587C5B0072AB9C /* AirMemoApp.swift */,
 				C793648A28587C5B0072AB9C /* ContentView.swift */,
+				C75C95A3285B05CE00A24FD7 /* UX Utils */,
+				C79772582858AFDE0068BBC2 /* Components */,
+				C79364C528587E1A0072AB9C /* HomeView.swift */,
+				C79772592858BE530068BBC2 /* FlashCardView.swift */,
 				C793648B28587C5B0072AB9C /* Assets.xcassets */,
 			);
 			path = Shared;
@@ -139,6 +174,18 @@
 				C79364AF28587C5C0072AB9C /* Tests_macOSLaunchTests.swift */,
 			);
 			path = "Tests macOS";
+			sourceTree = "<group>";
+		};
+		C79772582858AFDE0068BBC2 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				C797724F2858919A0068BBC2 /* HeroView.swift */,
+				C751F029285B0FDA00FF197A /* CardStackView.swift */,
+				C79364C82858866C0072AB9C /* HeroItemView.swift */,
+				C79772522858AB630068BBC2 /* TaskItemView.swift */,
+				C79772552858AFD80068BBC2 /* CardStackMiniView.swift */,
+			);
+			path = Components;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -299,8 +346,16 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C79772532858AB630068BBC2 /* TaskItemView.swift in Sources */,
+				C797725A2858BE530068BBC2 /* FlashCardView.swift in Sources */,
+				C79772562858AFD80068BBC2 /* CardStackMiniView.swift in Sources */,
+				C79364C628587E1A0072AB9C /* HomeView.swift in Sources */,
+				C79364C92858866C0072AB9C /* HeroItemView.swift in Sources */,
+				C751F02A285B0FDA00FF197A /* CardStackView.swift in Sources */,
 				C79364B328587C5C0072AB9C /* ContentView.swift in Sources */,
+				C75C95A5285B05F600A24FD7 /* Vibration.swift in Sources */,
 				C79364B128587C5C0072AB9C /* AirMemoApp.swift in Sources */,
+				C79772502858919A0068BBC2 /* HeroView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -308,8 +363,15 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C79772542858AB630068BBC2 /* TaskItemView.swift in Sources */,
+				C797725B2858BE530068BBC2 /* FlashCardView.swift in Sources */,
+				C79772572858AFD80068BBC2 /* CardStackMiniView.swift in Sources */,
+				C751F02B285B0FDA00FF197A /* CardStackView.swift in Sources */,
+				C79364C728587E1A0072AB9C /* HomeView.swift in Sources */,
+				C79364CA2858866C0072AB9C /* HeroItemView.swift in Sources */,
 				C79364B428587C5C0072AB9C /* ContentView.swift in Sources */,
 				C79364B228587C5C0072AB9C /* AirMemoApp.swift in Sources */,
+				C79772512858919A0068BBC2 /* HeroView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

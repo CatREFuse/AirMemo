@@ -9,8 +9,25 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        Text("Hello, world!")
-            .padding()
+      TabView {
+        HomeView()
+          .tabItem{
+            Image(systemName: "house")
+            Text("主页")}
+        Text("社区")
+          .tabItem{
+            Image(systemName: "command")
+            Text("社区")
+          }
+        Text("我的")
+          .tabItem {
+            Image(systemName: "person")
+            Text("我的")
+          }
+        
+      }
+      .preferredColorScheme(.light)
+      
     }
 }
 
