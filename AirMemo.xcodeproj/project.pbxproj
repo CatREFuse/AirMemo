@@ -7,8 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		C751F02A285B0FDA00FF197A /* CardStackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C751F029285B0FDA00FF197A /* CardStackView.swift */; };
-		C751F02B285B0FDA00FF197A /* CardStackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C751F029285B0FDA00FF197A /* CardStackView.swift */; };
 		C75C95A5285B05F600A24FD7 /* Vibration.swift in Sources */ = {isa = PBXBuildFile; fileRef = C75C95A4285B05F600A24FD7 /* Vibration.swift */; };
 		C79364A228587C5C0072AB9C /* Tests_iOS.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79364A128587C5C0072AB9C /* Tests_iOS.swift */; };
 		C79364A428587C5C0072AB9C /* Tests_iOSLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79364A328587C5C0072AB9C /* Tests_iOSLaunchTests.swift */; };
@@ -52,7 +50,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		C751F029285B0FDA00FF197A /* CardStackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStackView.swift; sourceTree = "<group>"; };
 		C75C95A4285B05F600A24FD7 /* Vibration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vibration.swift; sourceTree = "<group>"; };
 		C793648928587C5B0072AB9C /* AirMemoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirMemoApp.swift; sourceTree = "<group>"; };
 		C793648A28587C5B0072AB9C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -180,7 +177,6 @@
 			isa = PBXGroup;
 			children = (
 				C797724F2858919A0068BBC2 /* HeroView.swift */,
-				C751F029285B0FDA00FF197A /* CardStackView.swift */,
 				C79364C82858866C0072AB9C /* HeroItemView.swift */,
 				C79772522858AB630068BBC2 /* TaskItemView.swift */,
 				C79772552858AFD80068BBC2 /* CardStackMiniView.swift */,
@@ -351,7 +347,6 @@
 				C79772562858AFD80068BBC2 /* CardStackMiniView.swift in Sources */,
 				C79364C628587E1A0072AB9C /* HomeView.swift in Sources */,
 				C79364C92858866C0072AB9C /* HeroItemView.swift in Sources */,
-				C751F02A285B0FDA00FF197A /* CardStackView.swift in Sources */,
 				C79364B328587C5C0072AB9C /* ContentView.swift in Sources */,
 				C75C95A5285B05F600A24FD7 /* Vibration.swift in Sources */,
 				C79364B128587C5C0072AB9C /* AirMemoApp.swift in Sources */,
@@ -366,7 +361,6 @@
 				C79772542858AB630068BBC2 /* TaskItemView.swift in Sources */,
 				C797725B2858BE530068BBC2 /* FlashCardView.swift in Sources */,
 				C79772572858AFD80068BBC2 /* CardStackMiniView.swift in Sources */,
-				C751F02B285B0FDA00FF197A /* CardStackView.swift in Sources */,
 				C79364C728587E1A0072AB9C /* HomeView.swift in Sources */,
 				C79364CA2858866C0072AB9C /* HeroItemView.swift in Sources */,
 				C79364B428587C5C0072AB9C /* ContentView.swift in Sources */,
