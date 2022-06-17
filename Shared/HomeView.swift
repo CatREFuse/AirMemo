@@ -9,7 +9,7 @@ import SwiftUI
 
 struct HomeView: View {
   
-  
+  @State var showMemoView = false
   
   var body: some View {
     NavigationView {
@@ -28,9 +28,13 @@ struct HomeView: View {
         .padding(16)
         
         
-          NavigationLink(destination: FlashCardView()){
-            TaskItemView()
+         
+        TaskItemView()
+          .onTapGesture {
+            showMemoView = true
           }
+          .fullScreenCover(isPresented: $showMemoView, content: MemoView.init)
+          
       }
       .navigationTitle("AirMemo")
     }
