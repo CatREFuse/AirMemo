@@ -34,6 +34,13 @@ struct HomeView: View {
             showMemoView = true
           }
           .fullScreenCover(isPresented: $showMemoView, content: MemoView.init)
+        
+        NavigationLink(destination: SoundClassfierPlaygroundView(), label: {
+          HStack {
+            Text("Sound Classfier Playground")
+            Spacer()
+          }.padding(24)
+        })
           
       }
       .navigationTitle("AirMemo")

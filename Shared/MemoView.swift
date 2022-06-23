@@ -48,12 +48,17 @@ struct MemoView: View {
     return buffer
   }()
   
+  @State var dragTranstion = (x: 0 as CGFloat, y: 0 as CGFloat)
+  
   
   var body: some View {
     ZStack {
       
       // 背景颜色
       Color(red: 0.95, green: 0.95, blue: 0.95).ignoresSafeArea()
+      
+      // 呼吸指示区域
+      RespiratoryView()
       
       // 卡片堆叠区域
       VStack {
@@ -62,12 +67,43 @@ struct MemoView: View {
             presentationMode.wrappedValue.dismiss()
           }
           Spacer()
-        }.padding(24)
-        Spacer()
-        CardStackView()
+          MicView()
+        }.padding(.horizontal, 24)
+//        Spacer()
+        CardStackView(onSelect: {_transtion in
+          self.dragTranstion = _transtion
+        })
       }
       
       // 滑动手势指示
+      Circle()
+        .foregroundColor(.green)
+        .overlay {
+          HStack {
+            Spacer()
+            Text("记住")
+              .foregroundColor(.white)
+              .font(.system(size: 16, weight: .bold, design: .default))
+          }.padding()
+            
+        }
+        .offset(x: -UIScreen.main.bounds.width - dragTranstion.x / 4, y: 0)
+        .animation(.easeInOut(duration: 0.2), value: dragTranstion.x)
+      
+      Circle()
+        .foregroundColor(.red)
+        .overlay {
+          HStack {
+           
+            Text("忘记")
+              .foregroundColor(.white)
+              .font(.system(size: 16, weight: .bold, design: .default))
+            Spacer()
+          }.padding()
+            
+        }
+        .offset(x: UIScreen.main.bounds.width - dragTranstion.x / 4, y: 0)
+        .animation(.easeInOut(duration: 0.2), value: dragTranstion.x)
       
       
     }
@@ -81,7 +117,10 @@ struct MemoView: View {
 
 struct FlashCardView_Previews: PreviewProvider {
   static var previews: some View {
-    MemoView()
+    Group {
+      MemoView()
+        .previewInterfaceOrientation(.portrait)
+    }
   }
 }
 

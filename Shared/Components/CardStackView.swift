@@ -4,11 +4,11 @@
 //
 //  Created by Tanshow on 2022/6/16.
 //
+//  卡片堆叠视图
 
 import SwiftUI
 
 struct CardStackView: View {
-  
   
   @State var cards: [FlashCard] = {
     var buffer: [FlashCard] = []
@@ -18,7 +18,16 @@ struct CardStackView: View {
     return buffer
   }()
   
-  @State var dragTransition = (x: 0 as CGFloat, y: 0 as CGFloat)
+  @State var dragTransition: (x: CGFloat, y: CGFloat)  = (x: 0, y: 0) {
+    didSet {
+      if let onSelect = onSelect {
+        onSelect(self.dragTransition)
+      }
+    }
+  }
+  
+  var onSelect:  ((_ :(x: CGFloat, y: CGFloat)) -> Void)?
+  
   
   @State var currentIndex: Int = 0  // 当前的卡片 index
   
@@ -29,23 +38,6 @@ struct CardStackView: View {
   @State var isFlipped: Bool = false
   
   private let sensitivity: CGFloat = 100
-  
-  @State var cardRotation = 0 as Double
-  @State var contentRotation = 0 as Double
-  
-  func flipCard() {
-    
-    self.isFlipped.toggle()
-    
-    withAnimation(.spring(response: 0.5, dampingFraction: 0.6, blendDuration: 0.25)) {
-      cardRotation += 180
-    }
-    
-    withAnimation(.linear(duration: 0.00001).delay(0.16)) {
-      contentRotation += 179.9
-    }
-    
-  }
   
   var drag: some Gesture {
     DragGesture()
@@ -59,8 +51,9 @@ struct CardStackView: View {
           
         }
         
-        if abs(self.dragTransition.x) >= self.sensitivity   && self.isSelecting == false {
+        if abs(self.dragTransition.x) >= self.sensitivity && self.isSelecting == false {
           Vibration.light.vibrate()
+        
         }
         
         self.isSelecting = abs(dragTransition.x) <= self.sensitivity  ? false : true
@@ -73,18 +66,20 @@ struct CardStackView: View {
         if (dragTransition.x > self.sensitivity) {
           self.isSwitching = true
           self.cards[self.currentIndex].cardState = .suspend
+          withAnimation(.spring(response: self.isSwitching ? 0.75 : 0.25, dampingFraction: 0.6, blendDuration: 0.25)) {
           currentIndex += 1
+          }
           self.isFlipped = false
-          self.cardRotation = 0
           
         }
         
         if (dragTransition.x < -self.sensitivity) {
           self.isSwitching = true
           self.cards[self.currentIndex].cardState = .solved
+          withAnimation(.spring(response: self.isSwitching ? 0.75 : 0.25, dampingFraction: 0.6, blendDuration: 0.25)) {
           currentIndex += 1
+          }
           self.isFlipped = false
-          self.cardRotation = 0
         }
         
         dragTransition.x = 0
@@ -99,7 +94,8 @@ struct CardStackView: View {
     VStack {
       
       ZStack {
-        ForEach(self.cards.reversed(), id: \.index){card in
+        ForEach(self.cards.reversed(), id: \.index){
+          card in
           if card.index >= currentIndex - 1 && card.index <= currentIndex + 2
           {
             // -1：已经被划走的卡片，处于屏幕外
@@ -107,7 +103,7 @@ struct CardStackView: View {
             // +1：下一张卡片，旋转 4 度叠放在底部
             // +2：下两张卡片，旋转 8 度叠放在底部，不透明度为 0
             
-            CardView(content: !self.isFlipped ? card.frontContent : card.backContent, contentRoation: $contentRotation)
+            CardView(frontContent: card.frontContent, backContent: card.backContent)
               .rotationEffect( {
                 if (card.index == self.currentIndex - 1) { return .degrees(-12) }
                 if (card.index == self.currentIndex) { return .degrees(self.dragTransition.x / 15)}
@@ -117,7 +113,7 @@ struct CardStackView: View {
               }() )
             
               .offset(x: {
-                if (card.index == self.currentIndex - 1) { return self.cards[card.index].cardState == .solved ? -600 : 600 }
+                if (card.index == self.currentIndex - 1) { return self.cards[card.index].cardState == .solved ? -1.2 * UIScreen.main.bounds.width : 1.2 * UIScreen.main.bounds.width  }
                 if (card.index == self.currentIndex) { return self.dragTransition.x }
                 if (card.index == self.currentIndex + 1) { return 0 }
                 if (card.index == self.currentIndex + 2) { return 0 }
@@ -125,67 +121,87 @@ struct CardStackView: View {
               }() , y: 0)
             
               .opacity(card.index == self.currentIndex + 2 ? 0 : 1)
-              .animation(.spring(response: self.isSwitching ? 0.75 : 0.25, dampingFraction: 0.6, blendDuration: 0.25), value: self.currentIndex)
-              .animation(.spring(response: self.isSwitching ? 0.75 : 0.25, dampingFraction: 0.6, blendDuration: 0.25), value: self.dragTransition.x)
+              .animation(.spring(response: self.isSwitching ? 0.75 : 0.2, dampingFraction: 0.6, blendDuration: 0.25), value: self.dragTransition.x)
               .gesture(drag)
-              .onTapGesture {
-                if card.index == currentIndex {
-                  self.flipCard()
-                }
-              }
-              .rotation3DEffect(card.index == currentIndex ? .degrees(self.cardRotation) : .degrees(0), axis: (x: 0, y: 1, z: 0), perspective: 0.5)
-              .animation(.spring(response: 0.5, dampingFraction: 0.6, blendDuration: 0.25), value: self.cardRotation)
-            
-            
+
             
           }
           
         }
       }
-      Spacer()
+//      Spacer()
       Button(action: {
+        Vibration.light.vibrate()
         self.isSwitching = true
         if self.currentIndex >= 1
         {
-          self.currentIndex -= 1
+          withAnimation(.spring(response: 0.2, dampingFraction: 1, blendDuration: 1)) {
+            self.currentIndex -= 1
+          }
           self.cards[currentIndex].cardState = .waiting
         }
         
       }) {
         Text("撤回")
       }
+      Spacer()
     }
   }
 }
 
 struct CardStackView_Previews: PreviewProvider {
+  
   static var previews: some View {
     CardStackView()
+    
   }
 }
 
 
 struct CardView: View {
   
-  var content: String
+  func flipCard() {
+    
+    withAnimation(.spring(response: 0.5, dampingFraction: 0.6, blendDuration: 0.25)) {
+      self.flipToggle.toggle()
+    }
+    
+  }
   
-  @Binding var contentRoation: Double
+  var frontContent: String
+  var backContent: String
+  
+  @State var cardFlipped = true
+  
+  @State var flipToggle = false
+  
   
   var body: some View {
     VStack {
-      Text(self.content)
-        .rotation3DEffect(.degrees(contentRoation), axis: (x: 0, y: 1, z: 0))
+      if cardFlipped {
+        Text(self.backContent)
+          .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
+      } else {
+        Text(self.frontContent)
+      }
+      
+      
     }
     .padding(24)
-    
     .frame(maxWidth: .infinity)
     .frame(height: 512)
     .background(Color.white)
     .cornerRadius(24)
     .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color(.displayP3, red: 0, green: 0, blue: 0, opacity: 0.1), lineWidth: 0.5))
-    .drawingGroup()
+    
     .padding(24)
     .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.04), radius: 7.19, y: 1.88)
+    
+    .modifier(FlipEffect(flipped: $cardFlipped, angle: flipToggle ? 180 : 0))
+    
+    .onTapGesture {
+      flipCard()
+    }
     
   }
 }
