@@ -1,0 +1,14 @@
+{
+  "pins" : [
+    {
+      "identity" : "swiftui-markdown",
+      "kind" : "remoteSourceControl",
+      "location" : "https://gitee.com/CatREFuse/swiftui-markdown",
+      "state" : {
+        "branch" : "main",
+        "revision" : "b5a514aa1a896b35468fe9d21b8a9e21316f68af"
+      }
+    }
+  ],
+  "version" : 2
+}
