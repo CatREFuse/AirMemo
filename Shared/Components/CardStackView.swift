@@ -53,7 +53,7 @@ struct CardStackView: View {
         
         if abs(self.dragTransition.x) >= self.sensitivity && self.isSelecting == false {
           Vibration.light.vibrate()
-        
+          
         }
         
         self.isSelecting = abs(dragTransition.x) <= self.sensitivity  ? false : true
@@ -67,7 +67,7 @@ struct CardStackView: View {
           self.isSwitching = true
           self.cards[self.currentIndex].cardState = .suspend
           withAnimation(.spring(response: self.isSwitching ? 0.75 : 0.25, dampingFraction: 0.6, blendDuration: 0.25)) {
-          currentIndex += 1
+            currentIndex += 1
           }
           self.isFlipped = false
           
@@ -77,7 +77,7 @@ struct CardStackView: View {
           self.isSwitching = true
           self.cards[self.currentIndex].cardState = .solved
           withAnimation(.spring(response: self.isSwitching ? 0.75 : 0.25, dampingFraction: 0.6, blendDuration: 0.25)) {
-          currentIndex += 1
+            currentIndex += 1
           }
           self.isFlipped = false
         }
@@ -103,33 +103,38 @@ struct CardStackView: View {
             // +1：下一张卡片，旋转 4 度叠放在底部
             // +2：下两张卡片，旋转 8 度叠放在底部，不透明度为 0
             
-            CardView(frontContent: card.frontContent, backContent: card.backContent)
-              .rotationEffect( {
-                if (card.index == self.currentIndex - 1) { return .degrees(-12) }
-                if (card.index == self.currentIndex) { return .degrees(self.dragTransition.x / 15)}
-                if (card.index == self.currentIndex + 1) { return .degrees(4)}
-                if (card.index == self.currentIndex + 2) { return .degrees(8) }
-                return .degrees(0)
-              }() )
+            CardView(frontContent:
+                      card.frontContent
+                     ,
+                     backContent:
+                      card.backContent
+            )
+            .rotationEffect( {
+              if (card.index == self.currentIndex - 1) { return .degrees(-12) }
+              if (card.index == self.currentIndex) { return .degrees(self.dragTransition.x / 15)}
+              if (card.index == self.currentIndex + 1) { return .degrees(4)}
+              if (card.index == self.currentIndex + 2) { return .degrees(8) }
+              return .degrees(0)
+            }() )
             
-              .offset(x: {
-                if (card.index == self.currentIndex - 1) { return self.cards[card.index].cardState == .solved ? -1.2 * UIScreen.main.bounds.width : 1.2 * UIScreen.main.bounds.width  }
-                if (card.index == self.currentIndex) { return self.dragTransition.x }
-                if (card.index == self.currentIndex + 1) { return 0 }
-                if (card.index == self.currentIndex + 2) { return 0 }
-                return 0
-              }() , y: 0)
+            .offset(x: {
+              if (card.index == self.currentIndex - 1) { return self.cards[card.index].cardState == .solved ? -1.2 * UIScreen.main.bounds.width : 1.2 * UIScreen.main.bounds.width  }
+              if (card.index == self.currentIndex) { return self.dragTransition.x }
+              if (card.index == self.currentIndex + 1) { return 0 }
+              if (card.index == self.currentIndex + 2) { return 0 }
+              return 0
+            }() , y: 0)
             
-              .opacity(card.index == self.currentIndex + 2 ? 0 : 1)
-              .animation(.spring(response: self.isSwitching ? 0.75 : 0.2, dampingFraction: 0.6, blendDuration: 0.25), value: self.dragTransition.x)
-              .gesture(drag)
-
+            .opacity(card.index == self.currentIndex + 2 ? 0 : 1)
+            .animation(.spring(response: self.isSwitching ? 0.75 : 0.2, dampingFraction: 0.6, blendDuration: 0.25), value: self.dragTransition.x)
+            .gesture(drag)
+            
             
           }
           
         }
       }
-//      Spacer()
+      //      Spacer()
       Button(action: {
         Vibration.light.vibrate()
         self.isSwitching = true
@@ -153,6 +158,8 @@ struct CardStackView_Previews: PreviewProvider {
   
   static var previews: some View {
     CardStackView()
+    CardStackView()
+      .preferredColorScheme(.dark)
     
   }
 }
@@ -168,6 +175,10 @@ struct CardView: View {
     
   }
   
+  
+//  var frontContent: (Data.Element) -> Content
+//  var backContent: (Data.Element) -> Content
+  
   var frontContent: String
   var backContent: String
   
@@ -179,10 +190,10 @@ struct CardView: View {
   var body: some View {
     VStack {
       if cardFlipped {
-        Text(self.backContent)
+        Text(backContent)
           .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
       } else {
-        Text(self.frontContent)
+        Text(frontContent)
       }
       
       
@@ -190,9 +201,11 @@ struct CardView: View {
     .padding(24)
     .frame(maxWidth: .infinity)
     .frame(height: 512)
-    .background(Color.white)
+    .background(Color("BgOverlay"))
     .cornerRadius(24)
-    .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color(.displayP3, red: 0, green: 0, blue: 0, opacity: 0.1), lineWidth: 0.5))
+    
+    .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color("BgOverlay"), lineWidth: 1.5))
+    .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color("TextDisable"), lineWidth: 0.5))
     
     .padding(24)
     .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.04), radius: 7.19, y: 1.88)

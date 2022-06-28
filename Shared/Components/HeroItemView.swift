@@ -25,8 +25,12 @@ struct HeroItemView: View{
   var title: String
   var body: some View {
     VStack(spacing: 4){
-      Image(systemName: self.iconName)
-        .font(.system(size: 28))
+//      Image(systemName: self.iconName)
+      Image(iconName)
+//        .font(.system(size: 64))
+        .resizable()
+        .renderingMode(.template)
+        .foregroundColor(Color("TextMain"))
         .frame(width: 32, height: 32, alignment: .center)
       Text(self.title)
         .font(.system(.caption))
@@ -36,6 +40,6 @@ struct HeroItemView: View{
 
 struct HeroItemView_Previews: PreviewProvider {
   static var previews: some View {
-    HeroItemView(iconName: "menucard", title: "卡组")
+    HeroItemView(iconName: "bx-collection", title: "卡组")
   }
 }

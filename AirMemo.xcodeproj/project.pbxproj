@@ -9,11 +9,16 @@
 /* Begin PBXBuildFile section */
 		C72A6FFD2862F7BE00C2B8DD /* RespiratoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C72A6FFC2862F7BE00C2B8DD /* RespiratoryView.swift */; };
 		C72A6FFE2862F7BE00C2B8DD /* RespiratoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C72A6FFC2862F7BE00C2B8DD /* RespiratoryView.swift */; };
+		C73CDE3028698C4900547FA9 /* TextStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C73CDE2F28698C4900547FA9 /* TextStyle.swift */; };
 		C751F02F285B6CC200FF197A /* CardStackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C751F02E285B6CC200FF197A /* CardStackView.swift */; };
 		C751F031285C65C200FF197A /* FlipEffect.swift in Sources */ = {isa = PBXBuildFile; fileRef = C751F030285C65C200FF197A /* FlipEffect.swift */; };
 		C751F036286206F600FF197A /* MicrophoneMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C751F035286206F600FF197A /* MicrophoneMonitor.swift */; };
 		C751F038286207DE00FF197A /* MicView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C751F037286207DE00FF197A /* MicView.swift */; };
 		C75C95A5285B05F600A24FD7 /* Vibration.swift in Sources */ = {isa = PBXBuildFile; fileRef = C75C95A4285B05F600A24FD7 /* Vibration.swift */; };
+		C772407528659BE900AEC753 /* RespiratoryPhaseClassfier.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = C772407428659BE900AEC753 /* RespiratoryPhaseClassfier.mlpackage */; };
+		C779545F2869F81500503F1A /* Montserrat in Resources */ = {isa = PBXBuildFile; fileRef = C779545E2869F81500503F1A /* Montserrat */; };
+		C77954602869F81500503F1A /* Montserrat in Resources */ = {isa = PBXBuildFile; fileRef = C779545E2869F81500503F1A /* Montserrat */; };
+		C7795463286AE1A400503F1A /* Markdown in Frameworks */ = {isa = PBXBuildFile; productRef = C7795462286AE1A400503F1A /* Markdown */; };
 		C79364A228587C5C0072AB9C /* Tests_iOS.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79364A128587C5C0072AB9C /* Tests_iOS.swift */; };
 		C79364A428587C5C0072AB9C /* Tests_iOSLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79364A328587C5C0072AB9C /* Tests_iOSLaunchTests.swift */; };
 		C79364AE28587C5C0072AB9C /* Tests_macOS.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79364AD28587C5C0072AB9C /* Tests_macOS.swift */; };
@@ -38,7 +43,6 @@
 		C797725B2858BE530068BBC2 /* MemoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79772592858BE530068BBC2 /* MemoView.swift */; };
 		C7CF3A19286477430083F55B /* Sample.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C7CF3A1828646F760083F55B /* Sample.m4a */; };
 		C7CF3A1B28647FDF0083F55B /* SoundClassfier.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7CF3A1A28647FDF0083F55B /* SoundClassfier.swift */; };
-		C7CF3A1F2864BFF50083F55B /* RespiratoryPhaseClassfier.mlpackage in Sources */ = {isa = PBXBuildFile; fileRef = C7CF3A1E2864BFF50083F55B /* RespiratoryPhaseClassfier.mlpackage */; };
 		C7CF3A202864CA150083F55B /* MicView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C751F037286207DE00FF197A /* MicView.swift */; };
 /* End PBXBuildFile section */
 
@@ -61,11 +65,14 @@
 
 /* Begin PBXFileReference section */
 		C72A6FFC2862F7BE00C2B8DD /* RespiratoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RespiratoryView.swift; sourceTree = "<group>"; };
+		C73CDE2F28698C4900547FA9 /* TextStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextStyle.swift; sourceTree = "<group>"; };
 		C751F02E285B6CC200FF197A /* CardStackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStackView.swift; sourceTree = "<group>"; };
 		C751F030285C65C200FF197A /* FlipEffect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlipEffect.swift; sourceTree = "<group>"; };
 		C751F035286206F600FF197A /* MicrophoneMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicrophoneMonitor.swift; sourceTree = "<group>"; };
 		C751F037286207DE00FF197A /* MicView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicView.swift; sourceTree = "<group>"; };
 		C75C95A4285B05F600A24FD7 /* Vibration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vibration.swift; sourceTree = "<group>"; };
+		C772407428659BE900AEC753 /* RespiratoryPhaseClassfier.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = RespiratoryPhaseClassfier.mlpackage; sourceTree = "<group>"; };
+		C779545E2869F81500503F1A /* Montserrat */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Montserrat; sourceTree = "<group>"; };
 		C793648928587C5B0072AB9C /* AirMemoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirMemoApp.swift; sourceTree = "<group>"; };
 		C793648A28587C5B0072AB9C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		C793648B28587C5B0072AB9C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -86,7 +93,6 @@
 		C79772592858BE530068BBC2 /* MemoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoView.swift; sourceTree = "<group>"; };
 		C7CF3A1828646F760083F55B /* Sample.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = Sample.m4a; sourceTree = "<group>"; };
 		C7CF3A1A28647FDF0083F55B /* SoundClassfier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundClassfier.swift; sourceTree = "<group>"; };
-		C7CF3A1E2864BFF50083F55B /* RespiratoryPhaseClassfier.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = RespiratoryPhaseClassfier.mlpackage; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -94,6 +100,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C7795463286AE1A400503F1A /* Markdown in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -121,6 +128,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		C73CDE2E28698BE400547FA9 /* Styles */ = {
+			isa = PBXGroup;
+			children = (
+				C73CDE2F28698C4900547FA9 /* TextStyle.swift */,
+			);
+			path = Styles;
+			sourceTree = "<group>";
+		};
 		C75C95A3285B05CE00A24FD7 /* Utils */ = {
 			isa = PBXGroup;
 			children = (
@@ -128,7 +143,7 @@
 				C751F030285C65C200FF197A /* FlipEffect.swift */,
 				C751F035286206F600FF197A /* MicrophoneMonitor.swift */,
 				C7CF3A1A28647FDF0083F55B /* SoundClassfier.swift */,
-				C7CF3A1E2864BFF50083F55B /* RespiratoryPhaseClassfier.mlpackage */,
+				C772407428659BE900AEC753 /* RespiratoryPhaseClassfier.mlpackage */,
 				C7CF3A1828646F760083F55B /* Sample.m4a */,
 			);
 			path = Utils;
@@ -148,8 +163,10 @@
 		C793648828587C5B0072AB9C /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				C779545E2869F81500503F1A /* Montserrat */,
 				C793648928587C5B0072AB9C /* AirMemoApp.swift */,
 				C793648A28587C5B0072AB9C /* ContentView.swift */,
+				C73CDE2E28698BE400547FA9 /* Styles */,
 				C75C95A3285B05CE00A24FD7 /* Utils */,
 				C79772582858AFDE0068BBC2 /* Components */,
 				C79364C528587E1A0072AB9C /* HomeView.swift */,
@@ -226,6 +243,9 @@
 			dependencies = (
 			);
 			name = "AirMemo (iOS)";
+			packageProductDependencies = (
+				C7795462286AE1A400503F1A /* Markdown */,
+			);
 			productName = "AirMemo (iOS)";
 			productReference = C793649028587C5B0072AB9C /* AirMemo.app */;
 			productType = "com.apple.product-type.application";
@@ -319,6 +339,9 @@
 				"zh-Hans",
 			);
 			mainGroup = C793648328587C5A0072AB9C;
+			packageReferences = (
+				C7795461286AE1A400503F1A /* XCRemoteSwiftPackageReference "swiftui-markdown" */,
+			);
 			productRefGroup = C793649128587C5B0072AB9C /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -337,6 +360,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C7CF3A19286477430083F55B /* Sample.m4a in Resources */,
+				C779545F2869F81500503F1A /* Montserrat in Resources */,
 				C79364B528587C5C0072AB9C /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -345,6 +369,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C77954602869F81500503F1A /* Montserrat in Resources */,
 				C79364B628587C5C0072AB9C /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -374,6 +399,7 @@
 				C79772532858AB630068BBC2 /* TaskItemView.swift in Sources */,
 				C797725A2858BE530068BBC2 /* MemoView.swift in Sources */,
 				C751F02F285B6CC200FF197A /* CardStackView.swift in Sources */,
+				C73CDE3028698C4900547FA9 /* TextStyle.swift in Sources */,
 				C72A6FFD2862F7BE00C2B8DD /* RespiratoryView.swift in Sources */,
 				C79772562858AFD80068BBC2 /* CardStackMiniView.swift in Sources */,
 				C79364C628587E1A0072AB9C /* HomeView.swift in Sources */,
@@ -383,8 +409,8 @@
 				C751F036286206F600FF197A /* MicrophoneMonitor.swift in Sources */,
 				C79364B328587C5C0072AB9C /* ContentView.swift in Sources */,
 				C75C95A5285B05F600A24FD7 /* Vibration.swift in Sources */,
-				C7CF3A1F2864BFF50083F55B /* RespiratoryPhaseClassfier.mlpackage in Sources */,
 				C79364B128587C5C0072AB9C /* AirMemoApp.swift in Sources */,
+				C772407528659BE900AEC753 /* RespiratoryPhaseClassfier.mlpackage in Sources */,
 				C79772502858919A0068BBC2 /* HeroView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -798,6 +824,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C7795461286AE1A400503F1A /* XCRemoteSwiftPackageReference "swiftui-markdown" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://gitee.com/CatREFuse/swiftui-markdown";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C7795462286AE1A400503F1A /* Markdown */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C7795461286AE1A400503F1A /* XCRemoteSwiftPackageReference "swiftui-markdown" */;
+			productName = Markdown;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = C793648428587C5A0072AB9C /* Project object */;
 }

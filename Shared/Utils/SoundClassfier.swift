@@ -6,6 +6,8 @@
 //
 //  Reference: https://developer.apple.com/documentation/soundanalysis/classifying_sounds_in_an_audio_stream
 
+//  实时对音频流进行分类
+
 import Foundation
 import SoundAnalysis
 import SwiftUI
@@ -140,7 +142,6 @@ struct SoundClassfierPlaygroundView: View {
   
   var body: some View {
     VStack {
-      MicView()
       Text("\(soundClassfier.respiratorySate)")
       Text("confidence: \(soundClassfier.percent)")
         

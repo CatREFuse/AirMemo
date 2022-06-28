@@ -11,10 +11,10 @@ import SwiftUI
 struct HeroView: View {
   
   @State private var heroItems: [HeroItemOption] =
-  [HeroItemOption("menucard", "卡组管理"),
-   HeroItemOption("plus.viewfinder", "添加卡面"),
-   HeroItemOption("lungs", "呼吸训练"),
-   HeroItemOption("clock.arrow.circlepath", "数据报告")]
+  [HeroItemOption("bx-collection", "卡组管理"),
+   HeroItemOption("bx-sticker", "添加卡面"),
+   HeroItemOption("bx-infinite", "呼吸训练"),
+   HeroItemOption("bx-history", "数据报告")]
 
   
     var body: some View {

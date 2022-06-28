@@ -55,7 +55,7 @@ struct MemoView: View {
     ZStack {
       
       // 背景颜色
-      Color(red: 0.95, green: 0.95, blue: 0.95).ignoresSafeArea()
+      Color("BgBase").ignoresSafeArea()
       
       // 呼吸指示区域
       RespiratoryView()
@@ -120,6 +120,10 @@ struct FlashCardView_Previews: PreviewProvider {
     Group {
       MemoView()
         .previewInterfaceOrientation(.portrait)
+        .preferredColorScheme(.dark)
+      MemoView()
+        .previewInterfaceOrientation(.portrait)
+        .preferredColorScheme(.light)
     }
   }
 }

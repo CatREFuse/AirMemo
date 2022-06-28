@@ -29,7 +29,7 @@ struct TaskItemView: View {
       Spacer()
       Image(systemName: "arrow.forward")
         .font(.system(size: 20,weight: .medium))
-    }.padding()
+    }.padding(.horizontal, 16)
   }
 }
 

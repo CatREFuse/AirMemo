@@ -1,24 +1,24 @@
 {
     "fileFormatVersion": "1.0.0",
     "itemInfoEntries": {
-        "5F1F24AF-81C4-4CCF-B02E-DD6CF474216F": {
-            "author": "com.apple.CoreML",
-            "description": "External Metadata Overlay",
-            "name": "Metadata.json",
-            "path": "com.apple.CoreML/Metadata.json"
-        },
-        "9866DD47-6D6C-40F7-8B57-C06B3B136B09": {
+        "138B484F-E920-4147-8E4D-EC61CAB59798": {
             "author": "com.apple.CoreML",
             "description": "CoreML Model Specification",
             "name": "RespiratoryPhaseClassfier.mlmodel",
             "path": "com.apple.CoreML/RespiratoryPhaseClassfier.mlmodel"
         },
-        "FC6DE636-505C-4872-ABEC-A65BA67FE1CC": {
+        "78F8DC1F-5F7E-4D3E-9309-57E2C97B183E": {
             "author": "com.apple.CoreML",
             "description": "External FeatureDescription Overlay",
             "name": "FeatureDescriptions.json",
             "path": "com.apple.CoreML/FeatureDescriptions.json"
+        },
+        "8A33CF44-C7E0-46E6-A124-486B27D6F20B": {
+            "author": "com.apple.CoreML",
+            "description": "External Metadata Overlay",
+            "name": "Metadata.json",
+            "path": "com.apple.CoreML/Metadata.json"
         }
     },
-    "rootModelIdentifier": "9866DD47-6D6C-40F7-8B57-C06B3B136B09"
+    "rootModelIdentifier": "138B484F-E920-4147-8E4D-EC61CAB59798"
 }
