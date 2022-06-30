@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct HeroItemOption: Identifiable {
+struct HeroItemOption: Identifiable, Equatable {
   var id: String { title }
   
   var iconName: String

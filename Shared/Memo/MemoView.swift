@@ -7,27 +7,6 @@
 
 import SwiftUI
 
-enum CardState {
-  case suspend
-  case solved
-  case waiting
-}
-
-class FlashCard: Identifiable{
-  
-  
-  let frontContent: String
-  let backContent: String
-  var cardState: CardState
-  var index: Int
-  
-  init(frontContent: String, backContent: String, index: Int, cardState: CardState) {
-    self.frontContent = frontContent
-    self.backContent = backContent
-    self.index = index
-    self.cardState = cardState
-  }
-}
 
 // UI 测试数据
 

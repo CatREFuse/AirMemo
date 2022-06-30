@@ -18,7 +18,6 @@ struct ContentView: View {
   init() {
     //Use this if NavigationBarTitle is with Large Font
     UINavigationBar.appearance().largeTitleTextAttributes = [
-//      .foregroundColor: UIColor(named: "TextMain") ?? UIColor.black,
       .foregroundColor: UIColor(red: 0, green: 0, blue: 0, alpha: 0),
       .font: UIFont(name: "Montserrat-Bold", size: 28) ?? UIFont(name: "Georgia-Bold", size: 28)!]
     
@@ -29,41 +28,42 @@ struct ContentView: View {
   
   var body: some View {
     NavigationView {
+      
       TabView(selection: $tabSelection) {
         HomeView()
           .tabItem{
             Image("home-6-line")
               .renderingMode(.template)
-              .resizable()
+             
             
           }
           .tag(Tabs.home)
-          .offset(y: -72)
-          
-          
-        Text("社区")
+        
+        
+        
+        
+        CommunityView()
           .tabItem{
             Image("command-line")
               .renderingMode(.template)
           }
           .tag(Tabs.community)
-          .offset(y: -72)
-          
         
-        Text("我的")
+        
+        
+        
+        MeView()
           .tabItem {
             Image("user-4-line")
               .renderingMode(.template)
-              .offset(y: -72)
-              
-            
           }
           .tag(Tabs.me)
-        
-//          .navigationBarHidden(self.tabSelection == .home)
+
       }
-      //      .preferredColorScheme(.light)
+    
       .navigationTitle(getTitleOfTab(tab: self.tabSelection))
+      
+      
       
     }
     .foregroundColor(Color("TextMain"))
@@ -83,7 +83,7 @@ struct ContentView: View {
 struct ContentView_Previews: PreviewProvider {
   static var previews: some View {
     ContentView()
-//      .preferredColorScheme(.dark)
+//          .preferredColorScheme(.dark)
   }
 }
 

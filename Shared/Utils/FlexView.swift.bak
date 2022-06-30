@@ -1,0 +1,80 @@
+//
+//  FlexView.swift
+//  Quasar
+//
+//  Created by Tanshow on 2022/1/22.
+//
+
+import SwiftUI
+
+struct FlexView<Data: RandomAccessCollection, Content: View>: View
+where Data.Element: Hashable {
+  @Binding var data: Data
+  var content: (Data.Element) -> Content
+  @State var minHeight: CGFloat = 0
+  var hSpacing = 8 as CGFloat
+  var vSpacing = 8 as CGFloat
+
+  var body: some View {
+    VStack {
+      GeometryReader { geometry in
+        self.generateContent(in: geometry)
+          .frame(minHeight: self.minHeight)
+    
+          .fixedSize()
+         
+      }
+    }
+  }
+
+  private func generateContent(in g: GeometryProxy) -> some View {
+    var width = CGFloat.zero
+    var height = CGFloat.zero
+
+    return ZStack(alignment: .topLeading) {
+   
+      ForEach(self.data, id: \.self) { item in
+        self.content(item)
+//          .padding([.horizontal, .vertical], 4)
+          .alignmentGuide(
+            .leading,
+            computeValue: { d in
+              if abs(width - d.width) > g.size.width {
+                width = 0
+                height -= d.height + vSpacing
+                self.minHeight = -height + d.height
+              }
+              let result = width
+              if item == self.data.last! {
+                width = 0  //last item
+              } else {
+                width -= d.width + hSpacing
+              }
+              return result
+            }
+          )
+          .alignmentGuide(
+            .top,
+            computeValue: { d in
+              let result = height
+              
+              if item == self.data.last! {
+                height = 0  // last item
+              }
+              
+              return result
+            })
+      }
+    }
+  }
+}
+
+struct TestWrappedLayout_Previews: PreviewProvider {
+  static var previews: some View {
+    FlexView(data: .constant(["145789234759835739845","24791247","37839479214942317492479"]), content: {
+      element in
+      Text("\(element)")
+    })
+    CommunityView()
+  }
+}

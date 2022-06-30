@@ -18,10 +18,10 @@ struct HeroView: View {
 
   
     var body: some View {
-      HStack(alignment: .center){
+      HStack(alignment: .center, spacing: 0){
         ForEach(heroItems) { item in
           HeroItemView(iconName: item.iconName, title: item.title)
-            .frame(maxWidth: .infinity)
+          if item != heroItems.last { Spacer() }
         }
       }
     }

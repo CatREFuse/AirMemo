@@ -13,8 +13,8 @@ struct TaskItemView: View {
   @State var maxProgress: Int = 25
   
   var body: some View {
-    HStack {
-      CardStackMiniView()
+    HStack(spacing: 8) {
+//      FlashCardStackMiniView()
       VStack(alignment: .leading, spacing: 4) {
         Text(self.title)
           .font(.system(size: 18, weight: .medium))
@@ -29,7 +29,7 @@ struct TaskItemView: View {
       Spacer()
       Image(systemName: "arrow.forward")
         .font(.system(size: 20,weight: .medium))
-    }.padding(.horizontal, 16)
+    }
   }
 }
 

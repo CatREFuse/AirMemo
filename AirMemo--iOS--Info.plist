@@ -5,6 +5,14 @@
 	<key>UIAppFonts</key>
 	<array>
 		<string>Montserrat/Montserrat-Bold.ttf</string>
+		<string>Montserrat/Montserrat-Italic.ttf</string>
+		<string>Montserrat/Montserrat-Medium.ttf</string>
+		<string>Montserrat/Montserrat-MediumItalic.ttf</string>
+		<string>Montserrat/Montserrat-SemiBold.ttf</string>
+		<string>Montserrat/Montserrat-Regular.ttf</string>
+		<string>Montserrat/Montserrat-BoldItalic.ttf</string>
+		<string>Montserrat/Montserrat-Thin.ttf</string>
+		<string>Montserrat/Montserrat-ThinItalic.ttf</string>
 	</array>
 </dict>
 </plist>

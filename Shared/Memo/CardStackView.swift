@@ -8,12 +8,35 @@
 
 import SwiftUI
 
+
+
 struct CardStackView: View {
   
   @State var cards: [FlashCard] = {
     var buffer: [FlashCard] = []
     for i in 0..<25 {
-      buffer.append(FlashCard(frontContent: "正面\(i) 😄", backContent: "反面\(i) 😅", index: i, cardState: .waiting))
+      buffer.append(FlashCard(frontContent:
+"""
+# mountain - \(i)
+
+/ ˈmaʊntən /
+
+## 提示
+
+They continued along the flank of the mountain.
+""",
+                              backContent:
+"""
+# mountain - \(i)
+
+/ ˈmaʊntən /
+
+## 汉语释义
+
+n.山，高山；许多，大量（a mountain/mountains of）；（食物的）过剩，积压
+【名】 （Mountain）（英）芒廷（人名）
+""",
+                              index: i, cardState: .waiting))
     }
     return buffer
   }()
@@ -103,31 +126,27 @@ struct CardStackView: View {
             // +1：下一张卡片，旋转 4 度叠放在底部
             // +2：下两张卡片，旋转 8 度叠放在底部，不透明度为 0
             
-            CardView(frontContent:
-                      card.frontContent
-                     ,
-                     backContent:
-                      card.backContent
-            )
-            .rotationEffect( {
-              if (card.index == self.currentIndex - 1) { return .degrees(-12) }
-              if (card.index == self.currentIndex) { return .degrees(self.dragTransition.x / 15)}
-              if (card.index == self.currentIndex + 1) { return .degrees(4)}
-              if (card.index == self.currentIndex + 2) { return .degrees(8) }
-              return .degrees(0)
-            }() )
+            CardView(card: card)
+            //            Text("placeholder")
+              .rotationEffect( {
+                if (card.index == self.currentIndex - 1) { return .degrees(-12) }
+                if (card.index == self.currentIndex) { return .degrees(self.dragTransition.x / 15)}
+                if (card.index == self.currentIndex + 1) { return .degrees(4)}
+                if (card.index == self.currentIndex + 2) { return .degrees(8) }
+                return .degrees(0)
+              }() )
             
-            .offset(x: {
-              if (card.index == self.currentIndex - 1) { return self.cards[card.index].cardState == .solved ? -1.2 * UIScreen.main.bounds.width : 1.2 * UIScreen.main.bounds.width  }
-              if (card.index == self.currentIndex) { return self.dragTransition.x }
-              if (card.index == self.currentIndex + 1) { return 0 }
-              if (card.index == self.currentIndex + 2) { return 0 }
-              return 0
-            }() , y: 0)
+              .offset(x: {
+                if (card.index == self.currentIndex - 1) { return self.cards[card.index].cardState == .solved ? -1.2 * UIScreen.main.bounds.width : 1.2 * UIScreen.main.bounds.width  }
+                if (card.index == self.currentIndex) { return self.dragTransition.x }
+                if (card.index == self.currentIndex + 1) { return 0 }
+                if (card.index == self.currentIndex + 2) { return 0 }
+                return 0
+              }() , y: 0)
             
-            .opacity(card.index == self.currentIndex + 2 ? 0 : 1)
-            .animation(.spring(response: self.isSwitching ? 0.75 : 0.2, dampingFraction: 0.6, blendDuration: 0.25), value: self.dragTransition.x)
-            .gesture(drag)
+              .opacity(card.index == self.currentIndex + 2 ? 0 : 1)
+              .animation(.spring(response: self.isSwitching ? 0.75 : 0.2, dampingFraction: 0.6, blendDuration: 0.25), value: self.dragTransition.x)
+              .gesture(drag)
             
             
           }
@@ -164,57 +183,3 @@ struct CardStackView_Previews: PreviewProvider {
   }
 }
 
-
-struct CardView: View {
-  
-  func flipCard() {
-    
-    withAnimation(.spring(response: 0.5, dampingFraction: 0.6, blendDuration: 0.25)) {
-      self.flipToggle.toggle()
-    }
-    
-  }
-  
-  
-//  var frontContent: (Data.Element) -> Content
-//  var backContent: (Data.Element) -> Content
-  
-  var frontContent: String
-  var backContent: String
-  
-  @State var cardFlipped = true
-  
-  @State var flipToggle = false
-  
-  
-  var body: some View {
-    VStack {
-      if cardFlipped {
-        Text(backContent)
-          .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
-      } else {
-        Text(frontContent)
-      }
-      
-      
-    }
-    .padding(24)
-    .frame(maxWidth: .infinity)
-    .frame(height: 512)
-    .background(Color("BgOverlay"))
-    .cornerRadius(24)
-    
-    .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color("BgOverlay"), lineWidth: 1.5))
-    .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color("TextDisable"), lineWidth: 0.5))
-    
-    .padding(24)
-    .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.04), radius: 7.19, y: 1.88)
-    
-    .modifier(FlipEffect(flipped: $cardFlipped, angle: flipToggle ? 180 : 0))
-    
-    .onTapGesture {
-      flipCard()
-    }
-    
-  }
-}
