@@ -7,7 +7,7 @@
 
 import Foundation
 
-class TopSearch: ObservableObject {
+class TopSearchModel: ObservableObject {
   @Published var topSearchItems: [String]
   
   init() {

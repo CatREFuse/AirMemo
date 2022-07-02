@@ -8,4 +8,49 @@
 import Foundation
 import SwiftUI
 
+//enum TextStyle {
+//  case 辅助标题(size: CGFloat = 16, weight: Font.Weight = .medium)
+//  case 辅助(size: CGFloat = 12, weight: Font.Weight = .medium)
+//  case 次小辅助(size: CGFloat = 10, weight: Font.Weight = .regular)
+//
+////  func font() -> (size: CGFloat, weight: Font.Weight) {
+////    switch self {
+////    case let .辅助标题(size, weight): return (size: size, weight: weight)
+////    }
+////  }
+//
+//  var font: (size: CGFloat, weight: Font.Weight) {
+//    get {
+//      switch self {
+//      case let .辅助标题(size, weight): return (size: size, weight: weight)
+//      case let .辅助(size, weight): return (size: size, weight: weight)
+//      case let .次小辅助(size, weight): return (size: size, weight: weight)
+//      }
+//    }
+//  }
+//
+//}
 
+typealias TextStyleContent = (size: CGFloat, weight: Font.Weight)
+
+class TextStyle {
+  static var 辅助标题: TextStyleContent = (size: 16, weight: .medium)
+  static var 辅助: TextStyleContent = (size: 12, weight: .medium)
+  static var 次小辅助: TextStyleContent = (size: 10, weight: .regular)
+}
+
+struct TextStyleModifer: ViewModifier {
+  
+  var textStyle: TextStyleContent
+  
+  func body(content: Content) -> some View {
+    content
+      .font(.system(size: textStyle.size, weight: textStyle.weight , design: .default))
+  }
+}
+
+extension View {
+  func textStyle(_ style: TextStyleContent) -> some View {
+    self.modifier(TextStyleModifer(textStyle: style))
+  }
+}

@@ -9,7 +9,7 @@ import SwiftUI
 
 struct TopSearchView: View {
   
-  @StateObject var topSearch = TopSearch()
+  @StateObject var topSearch = TopSearchModel()
 
   var body: some View {
       FlexView(data: $topSearch.topSearchItems, content: { item in

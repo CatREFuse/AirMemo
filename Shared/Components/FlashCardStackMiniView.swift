@@ -84,14 +84,7 @@ struct FlashCardStackMiniView_Previews: PreviewProvider {
   static var previews: some View {
     FlashCardStackMiniView(
       flashCardStack:
-        FlashCardStack(
-          title: "考研英语大纲词汇卡组",
-          author: "AirMemo 运营小组",
-          amount: 7224,
-          price: .free,
-          updateTime: Date(timeIntervalSinceNow: TimeInterval(-120)),
-          coverURL: "https://oss.catrefuse.com/img/00HV9t",
-          description: "对照最新考试大纲更新，附有英美发音和助记图片，列出阅读经典例句。")
+        考研英语大纲词汇卡组
     )
   }
   

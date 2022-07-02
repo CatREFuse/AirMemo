@@ -45,11 +45,15 @@ struct CardView: View {
     .padding(24)
     .frame(maxWidth: .infinity)
     .frame(height: 512)
-    .background(Color("BgCard"))
+    .background(Color("BgCard").drawingGroup())
     .cornerRadius(24)
     
 //    .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color("BgOverlay"), lineWidth: 1.5))
-    .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color("TextDisable"), lineWidth: 0.5))
+//    .overlay(
+//      RoundedRectangle(cornerRadius: 24).stroke(Color("TextDisable"), lineWidth: 1)
+//        .scaleEffect(0.99)
+//        .drawingGroup()
+//      )
     
     .padding(24)
     .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.04), radius: 7.19, y: 1.88)

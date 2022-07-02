@@ -12,7 +12,7 @@ struct StackItemLargeView: View {
   var flashCardStack: FlashCardStack
   
   var body: some View {
-    HStack(spacing: 16) {
+    HStack(spacing: 8) {
       VStack(spacing: 4) {
         FlashCardStackMiniView(flashCardStack: flashCardStack)
           .scaleEffect(100 / 500)
@@ -24,6 +24,7 @@ struct StackItemLargeView: View {
       VStack(alignment: .leading, spacing: 6) {
         Text(flashCardStack.title)
           .font(.system(size: 20, weight: .medium, design: .default))
+          .lineLimit(1)
         Text("\(flashCardStack.author) 发布")
           
           .foregroundColor(Color("TextTertiary"))
@@ -39,7 +40,7 @@ struct StackItemLargeView: View {
             
           Spacer()
           
-          Text("\(flashCardStack.amount) 张卡片" )
+          Text("\(flashCardStack.amount) 张" )
 
           Spacer()
           
@@ -64,14 +65,7 @@ struct StackItemLargeView: View {
 
 struct StackItemLargeView_Previews: PreviewProvider {
   static var previews: some View {
-    StackItemLargeView(flashCardStack:
-                        FlashCardStack(
-                          title: "考研英语大纲词汇卡组",
-                          author: "AirMemo 运营小组",
-                          amount: 7224,
-                          price: .free,
-                          updateTime: Date(timeIntervalSinceNow: TimeInterval(-120)),
-                          coverURL: "https://oss.catrefuse.com/img/00HV9t",
-                          description: "对照最新考试大纲更新，附有英美发音和助记图片，列出阅读经典例句。"))
+    StackItemLargeView(flashCardStack: 考研英语大纲词汇卡组)
+                        
   }
 }

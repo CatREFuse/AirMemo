@@ -16,18 +16,13 @@ struct ContentView: View {
   @State private var tabSelection: Tabs = .home
   
   init() {
-    //Use this if NavigationBarTitle is with Large Font
-    UINavigationBar.appearance().largeTitleTextAttributes = [
-      .foregroundColor: UIColor(red: 0, green: 0, blue: 0, alpha: 0),
-      .font: UIFont(name: "Montserrat-Bold", size: 28) ?? UIFont(name: "Georgia-Bold", size: 28)!]
-    
-    //Use this if NavigationBarTitle is with displayMode = .inline
-    UINavigationBar.appearance().titleTextAttributes = [.foregroundColor: UIColor(named: "TextMain") ?? UIColor.black, .font: UIFont(name: "Montserrat-Bold", size: 16) ?? UIFont(name: "Georgia-Bold", size: 16)!]
+    setNavigationBar()
+    setScrollView()
   }
   
   
   var body: some View {
-    NavigationView {
+ 
       
       TabView(selection: $tabSelection) {
         HomeView()
@@ -60,30 +55,16 @@ struct ContentView: View {
           .tag(Tabs.me)
 
       }
-    
-      .navigationTitle(getTitleOfTab(tab: self.tabSelection))
-      
-      
       
     }
-    .foregroundColor(Color("TextMain"))
-    
-    
-  }
   
-  func getTitleOfTab(tab: Tabs) -> String {
-    switch tab {
-    case .home: return "AirMemo"
-    case .community: return "卡组社区"
-    case .me: return "个人信息"
-    }
-  }
+
 }
 
 struct ContentView_Previews: PreviewProvider {
   static var previews: some View {
     ContentView()
-//          .preferredColorScheme(.dark)
+          .preferredColorScheme(.dark)
   }
 }
 
