@@ -31,12 +31,20 @@ import SwiftUI
 //
 //}
 
-typealias TextStyleContent = (size: CGFloat, weight: Font.Weight)
+//typealias TextStyleContent = (size: CGFloat, weight: Font.Weight)
+
+struct TextStyleContent {
+  var size: CGFloat
+  var weight: Font.Weight
+}
 
 class TextStyle {
-  static var 辅助标题: TextStyleContent = (size: 16, weight: .medium)
-  static var 辅助: TextStyleContent = (size: 12, weight: .medium)
-  static var 次小辅助: TextStyleContent = (size: 10, weight: .regular)
+  static var 三级标题 = TextStyleContent(size: 17, weight: .medium)
+  static var 辅助标题 = TextStyleContent(size: 16, weight: .medium)
+  static var 辅助 = TextStyleContent(size: 12, weight: .medium)
+  static var 次小辅助 = TextStyleContent(size: 10, weight: .regular)
+  static var 正文辅助 = TextStyleContent(size: 14, weight: .regular)
+  static var 最小辅助 = TextStyleContent(size: 10, weight: .regular)
 }
 
 struct TextStyleModifer: ViewModifier {
@@ -49,8 +57,23 @@ struct TextStyleModifer: ViewModifier {
   }
 }
 
+struct TextColorModifier: ViewModifier {
+  
+  var colorName: String
+  
+  func body(content: Content) -> some View {
+    content
+      .foregroundColor(Color(colorName))
+  }
+}
+
 extension View {
+  
   func textStyle(_ style: TextStyleContent) -> some View {
     self.modifier(TextStyleModifer(textStyle: style))
+  }
+  
+  func textColor(_ colorName: String) -> some View {
+    self.modifier(TextColorModifier(colorName: colorName))
   }
 }

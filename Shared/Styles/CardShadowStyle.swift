@@ -11,12 +11,24 @@ import SwiftUI
 struct CardShadowModifier: ViewModifier {
   func body(content: Content) -> some View {
     content
-      .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.04), radius: 7.19, y: 1.88)
+      .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.08), radius: 45, y: 15)
+      .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.04), radius: 8, y: 2)
   }
 }
 
 extension View {
   func cardShadow() -> some View {
     self.modifier(CardShadowModifier())
+  }
+  func cardBottomShadow() -> some View {
+    self.modifier(CardBottomShadowModifier())
+  }
+}
+
+struct CardBottomShadowModifier: ViewModifier {
+  func body(content: Content) -> some View {
+    content
+      .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.04), radius: 10, y: 4)
+      
   }
 }

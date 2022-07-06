@@ -45,7 +45,7 @@ struct MeView: View {
           
           VStack(spacing: 36) {
           
-          NavigationLink(destination: SoundClassfierPlaygroundView(), label: {
+            NavigationLink(destination: ModelDebugView(), label: {
              TableItemView(title: "呼吸监测校准")
             }
           )

@@ -1,0 +1,210 @@
+//
+//  RespiratoryView.swift
+//  AirMemo
+//
+//  Created by Tanshow on 2022/6/22.
+//
+
+import SwiftUI
+
+struct RespiratoryView: View {
+  
+  @State var respiratoryArray: [Double] = []
+  
+  @Binding var respiratoryState: RespiratoryState
+  
+  @State var showGuide = false
+  
+  var body: some View {
+    ZStack {
+      TimelineView(.periodic(from: .now, by: 2)) { timeline in
+        ZStack {
+          VStack(spacing: 0) {
+            Spacer()
+            BlobView(date: timeline.date, respiratoryState: $respiratoryState)
+          }.ignoresSafeArea()
+          VStack(spacing: 0) {
+            Spacer()
+            RPMView(respiratoryState: $respiratoryState)
+              .onTapGesture {
+                self.respiratoryState.next()
+              }
+            
+            
+          }
+        }
+        
+      }
+      Button(action: {self.showGuide = true}, label: {
+        Text("呼吸引导")
+        Icon("arrow-right-line", size: .large)
+      })
+      .padding()
+      .background(.regularMaterial)
+      .cornerRadius(8)
+      .textColor("TextMain")
+      .fullScreenCover(isPresented: $showGuide, content: {
+        GuideView(onDismiss: { self.showGuide = false })
+      })
+    }
+    
+  }
+}
+
+
+enum RespiratoryPhase {
+  case inhale
+  case exhale
+  case suspend
+  
+}
+
+struct BlobView: View {
+  
+  let date:Date
+  
+  @State var width: CGFloat = 300
+  @State var phase: RespiratoryPhase = .inhale
+  @StateObject var soundClassfier: SoundClassfier = SoundClassfier()
+  
+  @Binding var respiratoryState: RespiratoryState
+  
+  var body: some View {
+    VStack
+    {
+      // 展示页
+      switch respiratoryState {
+      case .fit:
+        Ellipse()
+          .stroke(RespiratoryState.fit.color, lineWidth: 15)
+          .frame(width: width, height: width, alignment: .center)
+          .onAppear {
+            self.width = 300
+            withAnimation(.easeInOut(duration: Double(60 / RespiratoryState.fit.rawValue / 2)).repeatForever()) {
+              self.width = 600
+            }
+          }
+      case .faster:
+        Ellipse()
+          .stroke(RespiratoryState.faster.color, lineWidth: 15)
+          .frame(width: width, height: width, alignment: .center)
+          .onAppear {
+            self.width = 300
+            withAnimation(.easeInOut(duration: Double(60 / RespiratoryState.faster.rawValue / 2)).repeatForever()) {
+              self.width = 600
+            }
+          }
+      case .excess:
+        Ellipse()
+          .stroke(RespiratoryState.excess.color, lineWidth: 15)
+          .frame(width: width, height: width, alignment: .center)
+          .onAppear {
+            self.width = 300
+            withAnimation(.easeInOut(duration: Double(60 / RespiratoryState.excess.rawValue / 2)).repeatForever()) {
+              self.width = 600
+            }
+          }
+      }
+      
+      
+      
+      
+      //        .onChange(of: date, perform: { _ in
+      //          withAnimation(.linear(duration: 0.1)){
+      //            print(soundClassfier.respiratoryPhase)
+      //            switch soundClassfier.respiratoryPhase {
+      //            case "inhale": width += 20
+      //            case "exhale": width -= 20
+      //            case "negative": width += 0
+      //            default: width += 0
+      //            }
+      //            width = width <= 300 ? 300 : width
+      //            width = width >= 600 ? 600 : width
+      //            print(width)
+      //          }})
+      
+    }
+    .frame(width: UIScreen.main.bounds.width, height: 0.6 * UIScreen.main.bounds.width, alignment: .center)
+    .offset(x: 0, y: 0.6 * UIScreen.main.bounds.width)
+    
+  }
+}
+
+enum RespiratoryState: Int {
+  case fit = 10
+  case faster = 15
+  case excess = 18
+  
+  var color: Color {
+    get {
+      switch self {
+      case .fit: return Color("Sky500")
+      case .faster: return Color.orange
+      case .excess: return Color.red
+      }
+    }
+  }
+  
+  mutating func next() {
+    switch self {
+    case .fit:
+      self = .faster
+    case .faster:
+      self = .excess
+    case .excess:
+      self = .fit
+    }
+  }
+}
+
+struct RPMView: View {
+  
+  @Binding var respiratoryState: RespiratoryState
+  
+  @State var debugMode = false
+  
+  var body: some View {
+    
+    VStack(spacing:8) {
+      HStack(spacing: 4) {
+        Image(systemName: "airpodspro")
+          .font(.system(size: 12, weight: .regular, design: .default))
+        Text("AirPods Pro 已连接")
+          .font(.system(.footnote))
+        
+      }
+      .foregroundColor(Color("TextTertiary"))
+      
+      VStack {
+        Text(String(self.respiratoryState.rawValue))
+          .font(.system(size: 36, weight: .bold, design: .rounded))
+        Text(respiratoryState == .fit ? "每分钟呼吸" : respiratoryState == .faster ? "呼吸频率较高，请放慢呼吸" : "呼吸频率过高，请调整呼吸后继续")
+          .onLongPressGesture(perform: { self.debugMode.toggle() })
+        
+        
+        
+        Spacer().frame(height: 24)
+        
+        if debugMode {
+          SoundClassfierPlaygroundView()
+          
+        }
+        
+      }
+      .foregroundColor(self.respiratoryState.color)
+      
+      
+      
+    }
+    
+    
+    
+  }
+}
+
+
+struct RespiratoryView_Previews: PreviewProvider {
+  static var previews: some View {
+    RespiratoryView(respiratoryState: .constant(.excess))
+  }
+}

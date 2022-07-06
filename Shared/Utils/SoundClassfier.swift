@@ -21,7 +21,7 @@ class SoundClassfier: ObservableObject {
   private var inputFormat: AVAudioFormat
   private var resultsObserver: ResultsObserver
   
-  @Published var respiratorySate: String = ""
+  @Published var respiratoryPhase: String = ""
   @Published var percent: Double = 0
   
   private let analysisQueue = DispatchQueue(label: "com.airmemo.AnalysisQueue")
@@ -52,12 +52,13 @@ class SoundClassfier: ObservableObject {
       resultsObserver = ResultsObserver()
       resultsObserver.delegate = { classfication, time, percent in
         DispatchQueue.main.async {
-          self.respiratorySate = classfication
+          self.respiratoryPhase = classfication
           self.percent = percent
         }
       }
       try streamAnalyzer.add(request, withObserver: resultsObserver)
     } catch {
+     
       fatalError("Model Load Failed")
     }
     
@@ -142,7 +143,7 @@ struct SoundClassfierPlaygroundView: View {
   
   var body: some View {
     VStack {
-      Text("\(soundClassfier.respiratorySate)")
+      Text("\(soundClassfier.respiratoryPhase)")
       Text("confidence: \(soundClassfier.percent)")
         
     }

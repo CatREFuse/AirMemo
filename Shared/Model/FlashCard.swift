@@ -59,6 +59,7 @@ class VocabularyCard: Card {
   var vocabulary: String
   var soundmark: String?
   var soundUrl: String?
+  var imgUrl: String?
   var frontTips: [(title: String, content: String)]
   var backParaphrase: [(title: String, content: String)]
   
@@ -67,11 +68,13 @@ class VocabularyCard: Card {
        vocabulary: String,
        soundmark: String?,
        soundUrl: String?,
+       imgUrl: String?,
        frontTips: [(title: String, content: String)],
        backParaphrase: [(title: String, content: String)]) {
     self.vocabulary = vocabulary
     self.soundmark = soundmark
     self.soundUrl = soundUrl
+    self.imgUrl = imgUrl
     self.frontTips = frontTips
     self.backParaphrase = backParaphrase
     
@@ -84,6 +87,7 @@ class VocabularyCard: Card {
               vocabulary: "",
               soundmark: "mountain - \(index)",
               soundUrl: nil,
+              imgUrl: "https://oss.catrefuse.com/img/0hFeVI",
               frontTips: [(title: "提示", content: "They continued along the flank of the mountain.")],
               backParaphrase: [(title: "释义",
                                 content: "n.山，高山；许多，大量（a mountain/mountains of）；（食物的）过剩，积压【名】 （Mountain）（英）芒廷（人名）"),

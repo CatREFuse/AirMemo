@@ -15,12 +15,11 @@ struct FlashCardStackMiniView: View {
     ZStack {
       VStack {}
       .frame(width: 300, height: 500, alignment: .center)
-      .foregroundColor(Color("TextTertiary"))
       .padding(24)
       .background(Color("BgCard"))
       .cornerRadius(24)
-      .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color("TextDisable"), lineWidth: 1))
-      .cardShadow()
+      .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color("Divider"), lineWidth: 0.5))
+      .cardBottomShadow()
         .rotationEffect(.degrees(6))
       
       FlashCardCover(flashCardStack: flashCardStack)
@@ -71,8 +70,8 @@ struct FlashCardCover: View {
       .padding(24)
       .background(Color("BgCard"))
       .cornerRadius(24)
-      .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color("TextDisable"), lineWidth: 1))
-      .cardShadow()
+      .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color("Divider"), lineWidth: 0.5))
+      .cardBottomShadow()
     }
   
 }
@@ -85,7 +84,7 @@ struct FlashCardStackMiniView_Previews: PreviewProvider {
     FlashCardStackMiniView(
       flashCardStack:
         考研英语大纲词汇卡组
-    )
+    ).preferredColorScheme(.dark)
   }
   
 }

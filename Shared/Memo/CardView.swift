@@ -30,7 +30,7 @@ struct CardView: View {
   
   
   var body: some View {
-    VStack {
+    ScrollView {
       if cardFlipped {
         Markdown(card.backContent)
           .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
@@ -45,18 +45,18 @@ struct CardView: View {
     .padding(24)
     .frame(maxWidth: .infinity)
     .frame(height: 512)
-    .background(Color("BgCard").drawingGroup())
-    .cornerRadius(24)
     
-//    .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color("BgOverlay"), lineWidth: 1.5))
-//    .overlay(
-//      RoundedRectangle(cornerRadius: 24).stroke(Color("TextDisable"), lineWidth: 1)
-//        .scaleEffect(0.99)
-//        .drawingGroup()
-//      )
+    .background(
+      Color("BgCard")
+        .cornerRadius(24)
+        
+        .drawingGroup()
+        
+    )
+    .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.04), radius: 8, y: 4)
     
+    .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color("Divider"), lineWidth: 0.5))
     .padding(24)
-    .shadow(color: Color(red: 0, green: 0, blue: 0, opacity: 0.04), radius: 7.19, y: 1.88)
     
     .modifier(FlipEffect(flipped: $cardFlipped, angle: flipToggle ? 180 : 0))
     
@@ -70,7 +70,10 @@ struct CardView: View {
 
 struct CardView_Previews: PreviewProvider {
     static var previews: some View {
-      CardView(card: FlashCard(frontContent: "正面", backContent: "反面", index: 1, cardState: .suspend))
+      ZStack {
+        Color("BgBase").ignoresSafeArea()
+        CardView(card: FlashCard(frontContent: "正面", backContent: "反面", index: 1, cardState: .suspend))
+      }
       CardStackView()
     }
 }

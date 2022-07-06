@@ -16,7 +16,7 @@ struct TaskItemView: View {
       FlashCardStackMiniView(flashCardStack: taskItem.flashCardStack)
         .scaleEffect(100 / 750)
         .frame(width: 64, height: 80, alignment: .center)
-        .cardShadow()
+//        .cardShadow()
         
       
       VStack(alignment: .leading, spacing: 4) {

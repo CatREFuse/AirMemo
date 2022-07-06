@@ -19,6 +19,8 @@ struct HomeView: View {
     }
   }
   
+  @State var showCardTypein = false
+  
   var body: some View {
     
     
@@ -43,8 +45,16 @@ struct HomeView: View {
           .font(.custom("Montserrat-Bold", size: 36))
           
           // Hero 区
+           
           HeroView()
             .frame(maxWidth: .infinity)
+            .onTapGesture {
+              self.showCardTypein = true
+            }
+            .fullScreenCover(isPresented: $showCardTypein, content: {
+              CardTypeinMarkdownView()
+            })
+          
           
           // 小标题
           VStack(spacing: 24) {

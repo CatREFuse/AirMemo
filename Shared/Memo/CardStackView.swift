@@ -14,7 +14,7 @@ struct CardStackView: View {
   
   @State var cards: [FlashCard] = {
     var buffer: [FlashCard] = []
-    for i in 0..<25 {
+    for i in 0..<3 {
       buffer.append(FlashCard(frontContent:
 """
 # mountain - \(i)
@@ -24,6 +24,10 @@ struct CardStackView: View {
 ## 提示
 
 They continued along the flank of the mountain.
+They continued along the flank of the mountain.
+
+
+![](https://images.unsplash.com/25/peak.jpg?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnx8bW91dGFpbnxlbnwwfHwwfHw%3D&auto=format&fit=crop&w=900&q=60)
 """,
                               backContent:
 """
@@ -48,69 +52,71 @@ n.山，高山；许多，大量（a mountain/mountains of）；（食物的）�
       }
     }
   }
+  @State var currentIndex: Int = 0  // 当前的卡片 index
+  @State var isSelecting = false  // 是否进入卡片划走的阈值
+  @State var isSwitching = false  // 卡片动画动画触发
+  @State var isFlipped = false
+//  @Binding var isFinished: Bool
+  
+  
   
   var onSelect:  ((_ :(x: CGFloat, y: CGFloat)) -> Void)?
   
+  var onFinish: () -> Void = {}
   
-  @State var currentIndex: Int = 0  // 当前的卡片 index
+  private let sensitivity: CGFloat = 50
   
-  @State var isSelecting: Bool = false
+  func handleNext(){
+    withAnimation(.spring(response: self.isSwitching ? 0.75 : 0.25, dampingFraction: 0.6, blendDuration: 0.25)) {
+      currentIndex += 1
+      if self.currentIndex == self.$cards.count {
+//        self.isFinished = true
+        self.onFinish()
+      }
+    }
+  }
   
-  @State var isSwitching: Bool = false
-  
-  @State var isFlipped: Bool = false
-  
-  private let sensitivity: CGFloat = 100
   
   var drag: some Gesture {
+    
     DragGesture()
+    
       .onChanged { drag in
         
         self.isSwitching = false
-        
-        withAnimation(.interactiveSpring(response: 0.25, dampingFraction: 0.6, blendDuration: 0.5))  {
-          dragTransition.x = drag.translation.width
-          dragTransition.y = drag.translation.height
-          
-        }
+        dragTransition.x = drag.translation.width
+        dragTransition.y = drag.translation.height
         
         if abs(self.dragTransition.x) >= self.sensitivity && self.isSelecting == false {
           Vibration.light.vibrate()
-          
         }
         
         self.isSelecting = abs(dragTransition.x) <= self.sensitivity  ? false : true
       }
-      .onEnded {
-        drag in
-        
-        
+    
+      .onEnded { drag in
         
         if (dragTransition.x > self.sensitivity) {
           self.isSwitching = true
           self.cards[self.currentIndex].cardState = .suspend
-          withAnimation(.spring(response: self.isSwitching ? 0.75 : 0.25, dampingFraction: 0.6, blendDuration: 0.25)) {
-            currentIndex += 1
-          }
+          handleNext()
           self.isFlipped = false
-          
         }
         
         if (dragTransition.x < -self.sensitivity) {
           self.isSwitching = true
           self.cards[self.currentIndex].cardState = .solved
-          withAnimation(.spring(response: self.isSwitching ? 0.75 : 0.25, dampingFraction: 0.6, blendDuration: 0.25)) {
-            currentIndex += 1
-          }
+          handleNext()
           self.isFlipped = false
         }
         
         dragTransition.x = 0
         dragTransition.y = 0
         
-        
         self.isSelecting = false
+        
       }
+    
   }
   
   var body: some View {
@@ -153,21 +159,22 @@ n.山，高山；许多，大量（a mountain/mountains of）；（食物的）�
           
         }
       }
-      //      Spacer()
-      Button(action: {
-        Vibration.light.vibrate()
-        self.isSwitching = true
-        if self.currentIndex >= 1
-        {
-          withAnimation(.spring(response: 0.2, dampingFraction: 1, blendDuration: 1)) {
-            self.currentIndex -= 1
-          }
-          self.cards[currentIndex].cardState = .waiting
-        }
-        
-      }) {
-        Text("撤回")
-      }
+      
+//      Button(action: {
+//        Vibration.light.vibrate()
+//        self.isSwitching = true
+//        if self.currentIndex >= 1
+//        {
+//          withAnimation(.spring(response: 0.2, dampingFraction: 1, blendDuration: 1)) {
+//            self.currentIndex -= 1
+//          }
+//          self.cards[currentIndex].cardState = .waiting
+//        }
+//
+//      }) {
+//        Text("撤回")
+//      }
+//
       Spacer()
     }
   }
