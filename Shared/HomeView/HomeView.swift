@@ -52,7 +52,7 @@ struct HomeView: View {
               self.showCardTypein = true
             }
             .fullScreenCover(isPresented: $showCardTypein, content: {
-              CardTypeinMarkdownView()
+              CardTypeinMarkdownView(onDismiss: {self.showCardTypein = false}) 
             })
           
           

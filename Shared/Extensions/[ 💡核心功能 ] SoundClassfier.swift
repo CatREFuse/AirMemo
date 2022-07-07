@@ -5,6 +5,8 @@
 //  Created by Tanshow on 2022/6/23.
 //
 //  Reference: https://developer.apple.com/documentation/soundanalysis/classifying_sounds_in_an_audio_stream
+//
+//  💡 音频分类功能的主代码和预览页面
 
 //  实时对音频流进行分类
 
@@ -135,7 +137,7 @@ class ResultsObserver: NSObject, SNResultsObserving {
 
 
 
-
+// 预览
 
 struct SoundClassfierPlaygroundView: View {
   

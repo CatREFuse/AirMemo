@@ -12,7 +12,10 @@ struct CardTypeinMarkdownView: View {
   
   @State var text: String = ""
   
-  init() {
+  var onDismiss: () -> Void
+  
+  init(onDismiss: @escaping () -> Void) {
+    self.onDismiss = onDismiss
     UITextView.appearance().backgroundColor = .clear
   }
   
@@ -63,7 +66,16 @@ struct CardTypeinMarkdownView: View {
         .navigationTitle("卡片录入")
         .accentColor(Color("Sky500"))
         
-      }.navigationBarTitleDisplayMode(.inline)
+      }
+      .navigationBarTitleDisplayMode(.inline)
+      .toolbar {
+        ToolbarItem(placement: .navigationBarLeading) {
+          Button("取消") {
+            onDismiss()
+          }
+        }
+      }
+      
     }
   }
   //  }
@@ -71,6 +83,6 @@ struct CardTypeinMarkdownView: View {
 
 struct CardTypeinMarkdownView_Previews: PreviewProvider {
   static var previews: some View {
-    CardTypeinMarkdownView()
+    CardTypeinMarkdownView(onDismiss: {})
   }
 }

@@ -7,47 +7,28 @@
 
 import SwiftUI
 
-
-// UI 测试数据
-
 struct MemoView: View {
   
   @Environment(\.presentationMode) var presentationMode
   
-  @State var cards: [FlashCard] = {
-    var buffer: [FlashCard] = []
-    for i in 0..<3 {
-      buffer.append(FlashCard(frontContent: "正面\(i) 😄", backContent: "反面\(i) 😅", index: i, cardState: .waiting))
-    }
-    return buffer
-  }()
-  
+  @State var cards: [FlashCard] = []
   @State var dragTranstion = (x: 0 as CGFloat, y: 0 as CGFloat)
   @State var isFinished = false
-  
   @State var showActionSheet = false
-  
   @State var respiratoryState: RespiratoryState = .fit
-  
   
   var body: some View {
     
-    
     ZStack {
-      
-      
       
       // 背景颜色
       Color("BgBase").ignoresSafeArea()
       
       // 呼吸指示区域
-//      RespiratoryView(respiratoryState: $respiratoryState)
       RespiratoryDemoView(respiratoryState: $respiratoryState)
         .offset(y: isFinished ? UIScreen.main.bounds.height / 2 : 0)
         .opacity(isFinished ? 0 : 1)
-      
-      
-      
+   
       // 卡片堆叠区域
       VStack {
         HStack {

@@ -4,6 +4,7 @@
 //
 //  Created by Tanshow on 2022/7/6.
 //
+//  ⚠️注意：本文件属于交互 Demo，并没有集成呼吸识别功能，集成呼吸识别功能的版本为 RespiratoryView.swift.bak
 
 import SwiftUI
 

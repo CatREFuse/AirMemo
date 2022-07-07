@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-//import TabBar
 
 enum Tabs {
   case home, community, me
@@ -23,30 +22,22 @@ struct ContentView: View {
   
   var body: some View {
  
-      
       TabView(selection: $tabSelection) {
+        
         HomeView()
           .tabItem{
             Image("home-6-line")
               .renderingMode(.template)
-             
-            
           }
           .tag(Tabs.home)
-        
-        
-        
-        
+         
         CommunityView()
           .tabItem{
             Image("command-line")
               .renderingMode(.template)
           }
           .tag(Tabs.community)
-        
-        
-        
-        
+            
         MeView()
           .tabItem {
             Image("user-4-line")
