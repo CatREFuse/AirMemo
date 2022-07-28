@@ -25,19 +25,39 @@ struct CardView: View {
 
   
   @State var cardFlipped = true
-  
   @State var flipToggle = false
   
+
   
   var body: some View {
-    ScrollView {
+    VStack {
+      
+      HStack {
+        Text(cardFlipped ? "背面" : "正面")
+          .textColor("TextTertiary")
+        Spacer()
+        Icon("volume-down-line", size: .large)
+          .foregroundColor(Color("TextTertiary"))
+      }
+      .rotation3DEffect(.degrees(cardFlipped ? 180 : 0), axis: (x: 0, y: 1, z: 0))
+      
       if cardFlipped {
-        Markdown(card.backContent)
-          .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
-          .markdownStyle(style)
+        ScrollView {
+          VStack {
+            Markdown(card.backContent)
+              .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
+            .markdownStyle(style)
+            Spacer()
+          }
+        }
       } else {
-        Markdown(card.frontContent)
-          .markdownStyle(style)
+        ScrollView {
+          VStack {
+            Markdown(card.frontContent)
+              .markdownStyle(style)
+            Spacer()
+          }
+        }
       }
  
       Spacer()
@@ -61,6 +81,7 @@ struct CardView: View {
     .modifier(FlipEffect(flipped: $cardFlipped, angle: flipToggle ? 180 : 0))
     
     .onTapGesture {
+      Vibration.light.vibrate()
       flipCard()
     }
     
@@ -72,8 +93,8 @@ struct CardView_Previews: PreviewProvider {
     static var previews: some View {
       ZStack {
         Color("BgBase").ignoresSafeArea()
-        CardView(card: FlashCard(frontContent: "正面", backContent: "反面", index: 1, cardState: .suspend))
+        CardView(card: FlashCard(frontContent: "# 正面", backContent: "# 反面", index: 1, cardState: .suspend))
       }
-      CardStackView()
+      CardStackView(cards: cardsGenerator())
     }
 }

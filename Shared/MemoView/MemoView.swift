@@ -58,9 +58,7 @@ struct MemoView: View {
               
           
           CardStackView(
-            onSelect: { _transtion in
-              self.dragTranstion = _transtion
-            },
+            cards: cardsGenerator(),
             onFinish: {
               withAnimation(.easeInOut(duration: 0.4)){
                 self.isFinished = true

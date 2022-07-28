@@ -115,7 +115,7 @@ struct BlobDemoView: View {
             }
           }
       case .faster:
-        Blob(fillColor: .clear,strokeColor: RespiratoryState.faster.color, strokeWidth: 12, minGrowth: 8, edges: 12)
+        Blob(fillColor: .clear,strokeColor: RespiratoryState.faster.color.opacity(0.4), strokeWidth: 12, minGrowth: 8, edges: 12)
           .frame(width: width, height: width, alignment: .center)
           .onAppear {
             self.width = 300
