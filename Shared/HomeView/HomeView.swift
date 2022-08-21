@@ -19,8 +19,6 @@ struct HomeView: View {
     }
   }
   
-  @State var showCardTypein = false
-  
   var body: some View {
     
     
@@ -41,6 +39,7 @@ struct HomeView: View {
             Text("Memo")
               .foregroundColor(Color("TextMain"))
             Spacer()
+            
           }
           .font(.custom("Montserrat-Bold", size: 36))
           
@@ -48,12 +47,7 @@ struct HomeView: View {
            
           HeroView()
             .frame(maxWidth: .infinity)
-            .onTapGesture {
-              self.showCardTypein = true
-            }
-            .fullScreenCover(isPresented: $showCardTypein, content: {
-              CardTypeinMarkdownView(onDismiss: {self.showCardTypein = false}) 
-            })
+           
           
           
           // 小标题
@@ -67,13 +61,14 @@ struct HomeView: View {
                 .foregroundColor(.gray)
             }
             
-            ForEach(taskItems, id: \.uuid) { item in
-              TaskItemView(taskItem: item)
-                .onTapGesture {
-                  showMemoView = true
-                }
-              .fullScreenCover(isPresented: $showMemoView, content: MemoView.init)
-            }
+//            ForEach(taskItems, id: \.uuid) { item in
+//              TaskItemView(taskItem: item)
+//                .onTapGesture {
+//                  showMemoView = true
+//                }
+//              .fullScreenCover(isPresented: $showMemoView, content: MemoView.init)
+//            }
+            TaskView()
             
             
           }

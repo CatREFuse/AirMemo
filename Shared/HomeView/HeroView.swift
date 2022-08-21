@@ -10,25 +10,31 @@ import SwiftUI
 
 struct HeroView: View {
   
-  @State private var heroItems: [HeroItemOption] =
-  [HeroItemOption("bx-collection", "卡组管理"),
-   HeroItemOption("bx-sticker", "添加卡面"),
-   HeroItemOption("bx-infinite", "呼吸训练"),
-   HeroItemOption("bx-history", "数据报告")]
-
+  @State var showGuide = false
   
-    var body: some View {
-      HStack(alignment: .center, spacing: 0){
-        ForEach(heroItems) { item in
-          HeroItemView(iconName: item.iconName, title: item.title)
-          if item != heroItems.last { Spacer() }
-        }
+  var body: some View {
+    HStack(alignment: .center, spacing: 0){
+      
+      NavigationLink(destination: StackManagerView() ) {
+        HeroItemView(iconName: "bx-collection", title: "卡组管理")
       }
+      Spacer()
+      HeroItemView(iconName: "bx-sticker", title: "添加卡面")
+      Spacer()
+      Button(action: { showGuide = true }) {
+        HeroItemView(iconName: "bx-infinite", title: "呼吸训练")
+          .fullScreenCover(isPresented: $showGuide) {
+            GuideView(onDismiss: { showGuide = false })
+          }
+      }
+      Spacer()
+      HeroItemView(iconName: "bx-history", title: "数据报告")
     }
+  }
 }
 
 struct HeroView_Previews: PreviewProvider {
-    static var previews: some View {
-        HeroView()
-    }
+  static var previews: some View {
+    HeroView()
+  }
 }

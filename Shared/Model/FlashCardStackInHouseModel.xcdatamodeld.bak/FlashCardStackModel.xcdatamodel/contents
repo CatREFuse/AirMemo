@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="20086" systemVersion="21F79" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="YES" userDefinedModelVersionIdentifier="">
+    <entity name="FlashCard" representedClassName="FlashCard" syncable="YES" codeGenerationType="class">
+        <attribute name="backContent" optional="YES" attributeType="String"/>
+        <attribute name="frontContent" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="index" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="state" optional="YES" attributeType="Integer 16" usesScalarValueType="YES"/>
+        <relationship name="stack" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="FlashCardStackInHouse" inverseName="cards" inverseEntity="FlashCardStackInHouse"/>
+    </entity>
+    <entity name="FlashCardStackInHouse" representedClassName="FlashCardStackInHouse" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="YES" attributeType="String"/>
+        <attribute name="title" optional="YES" attributeType="String"/>
+        <relationship name="cards" optional="YES" toMany="YES" deletionRule="Nullify" ordered="YES" destinationEntity="FlashCard" inverseName="stack" inverseEntity="FlashCard"/>
+    </entity>
+    <elements>
+        <element name="FlashCardStackInHouse" positionX="-63" positionY="-18" width="128" height="88"/>
+        <element name="FlashCard" positionX="399.8046875" positionY="112.49609375" width="128" height="133"/>
+    </elements>
+</model>

@@ -39,6 +39,7 @@ struct TextStyleContent {
 }
 
 class TextStyle {
+  static var 一级标题 = TextStyleContent(size: 24, weight: .medium)
   static var 三级标题 = TextStyleContent(size: 17, weight: .medium)
   static var 辅助标题 = TextStyleContent(size: 16, weight: .medium)
   static var 辅助 = TextStyleContent(size: 12, weight: .medium)

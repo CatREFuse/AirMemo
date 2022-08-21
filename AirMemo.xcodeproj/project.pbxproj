@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C707717A28AF80A600148439 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = C707717928AF80A600148439 /* Alamofire */; };
 		C70D10E728732940003A9899 /* SwiftUICharts in Frameworks */ = {isa = PBXBuildFile; productRef = C70D10E628732940003A9899 /* SwiftUICharts */; };
 		C70D10EA28732FFB003A9899 /* Charts in Frameworks */ = {isa = PBXBuildFile; productRef = C70D10E928732FFB003A9899 /* Charts */; };
 		C70D10F228746DF2003A9899 /* RespiratoryPhaseClassfier.mlproj in Resources */ = {isa = PBXBuildFile; fileRef = C70D10F128746DF2003A9899 /* RespiratoryPhaseClassfier.mlproj */; };
@@ -33,6 +34,13 @@
 		C72A6FFE2862F7BE00C2B8DD /* RespiratoryView.swift.bak in Sources */ = {isa = PBXBuildFile; fileRef = C72A6FFC2862F7BE00C2B8DD /* RespiratoryView.swift.bak */; };
 		C73CDE3028698C4900547FA9 /* TextStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C73CDE2F28698C4900547FA9 /* TextStyle.swift */; };
 		C73F1B67286E062D001AF442 /* SetViewsStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C73F1B66286E062D001AF442 /* SetViewsStyle.swift */; };
+		C7439A9828B224B8005446B0 /* UIDebugView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7439A9728B224B8005446B0 /* UIDebugView.swift */; };
+		C7439A9928B224B8005446B0 /* UIDebugView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7439A9728B224B8005446B0 /* UIDebugView.swift */; };
+		C7439A9C28B230D6005446B0 /* AlertToast in Frameworks */ = {isa = PBXBuildFile; productRef = C7439A9B28B230D6005446B0 /* AlertToast */; };
+		C7439A9E28B23E4B005446B0 /* TaskFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7439A9D28B23E4B005446B0 /* TaskFactory.swift */; };
+		C7439A9F28B23E4B005446B0 /* TaskFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7439A9D28B23E4B005446B0 /* TaskFactory.swift */; };
+		C7439AA128B279DA005446B0 /* TaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7439AA028B279DA005446B0 /* TaskView.swift */; };
+		C7439AA228B279DA005446B0 /* TaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7439AA028B279DA005446B0 /* TaskView.swift */; };
 		C751F02F285B6CC200FF197A /* CardStackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C751F02E285B6CC200FF197A /* CardStackView.swift */; };
 		C751F031285C65C200FF197A /* FlipEffect.swift in Sources */ = {isa = PBXBuildFile; fileRef = C751F030285C65C200FF197A /* FlipEffect.swift */; };
 		C751F036286206F600FF197A /* MicrophoneMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C751F035286206F600FF197A /* MicrophoneMonitor.swift */; };
@@ -108,6 +116,16 @@
 		C7E1341B286EDB550010F719 /* StackItemSmallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E1341A286EDB550010F719 /* StackItemSmallView.swift */; };
 		C7E1341D286F2E960010F719 /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E1341C286F2E960010F719 /* User.swift */; };
 		C7E1341F286F37690010F719 /* TableItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E1341E286F37690010F719 /* TableItemView.swift */; };
+		C7EF43E728AA21A700360150 /* FlashCardStackInHouse.swift.bak in Sources */ = {isa = PBXBuildFile; fileRef = C7EF43E628AA21A700360150 /* FlashCardStackInHouse.swift.bak */; };
+		C7EF43EC28AA418100360150 /* CloundData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7EF43EB28AA418100360150 /* CloundData.swift */; };
+		C7EF43EE28AA5BC200360150 /* cardsDemo.csv in Resources */ = {isa = PBXBuildFile; fileRef = C7EF43ED28AA5BC200360150 /* cardsDemo.csv */; };
+		C7EF43F028AA5BD400360150 /* cardsDemo.json in Resources */ = {isa = PBXBuildFile; fileRef = C7EF43EF28AA5BD400360150 /* cardsDemo.json */; };
+		C7EF43F228AA674100360150 /* StackManagerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7EF43F128AA674100360150 /* StackManagerView.swift */; };
+		C7EF43F528AB77E300360150 /* AirMemoModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = C7EF43F328AB77E200360150 /* AirMemoModel.xcdatamodeld */; };
+		C7EF43F728AB83E100360150 /* StackAppendView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7EF43F628AB83E100360150 /* StackAppendView.swift */; };
+		C7EF43F928AB865900360150 /* TextEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7EF43F828AB865900360150 /* TextEditorView.swift */; };
+		C7EF43FB28AE557A00360150 /* CardManagerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7EF43FA28AE557A00360150 /* CardManagerView.swift */; };
+		C7EF43FD28AE5A9700360150 /* Buttons.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7EF43FC28AE5A9700360150 /* Buttons.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -142,6 +160,9 @@
 		C72A6FFC2862F7BE00C2B8DD /* RespiratoryView.swift.bak */ = {isa = PBXFileReference; lastKnownFileType = text; path = RespiratoryView.swift.bak; sourceTree = "<group>"; };
 		C73CDE2F28698C4900547FA9 /* TextStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextStyle.swift; sourceTree = "<group>"; };
 		C73F1B66286E062D001AF442 /* SetViewsStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetViewsStyle.swift; sourceTree = "<group>"; };
+		C7439A9728B224B8005446B0 /* UIDebugView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIDebugView.swift; sourceTree = "<group>"; };
+		C7439A9D28B23E4B005446B0 /* TaskFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskFactory.swift; sourceTree = "<group>"; };
+		C7439AA028B279DA005446B0 /* TaskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskView.swift; sourceTree = "<group>"; };
 		C751F02E285B6CC200FF197A /* CardStackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStackView.swift; sourceTree = "<group>"; };
 		C751F030285C65C200FF197A /* FlipEffect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlipEffect.swift; sourceTree = "<group>"; };
 		C751F035286206F600FF197A /* MicrophoneMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicrophoneMonitor.swift; sourceTree = "<group>"; };
@@ -193,6 +214,16 @@
 		C7E1341A286EDB550010F719 /* StackItemSmallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StackItemSmallView.swift; sourceTree = "<group>"; };
 		C7E1341C286F2E960010F719 /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
 		C7E1341E286F37690010F719 /* TableItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableItemView.swift; sourceTree = "<group>"; };
+		C7EF43E628AA21A700360150 /* FlashCardStackInHouse.swift.bak */ = {isa = PBXFileReference; lastKnownFileType = text; path = FlashCardStackInHouse.swift.bak; sourceTree = "<group>"; };
+		C7EF43EB28AA418100360150 /* CloundData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloundData.swift; sourceTree = "<group>"; };
+		C7EF43ED28AA5BC200360150 /* cardsDemo.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = cardsDemo.csv; sourceTree = "<group>"; };
+		C7EF43EF28AA5BD400360150 /* cardsDemo.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = cardsDemo.json; sourceTree = "<group>"; };
+		C7EF43F128AA674100360150 /* StackManagerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StackManagerView.swift; sourceTree = "<group>"; };
+		C7EF43F428AB77E300360150 /* AirMemoModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = AirMemoModel.xcdatamodel; sourceTree = "<group>"; };
+		C7EF43F628AB83E100360150 /* StackAppendView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StackAppendView.swift; sourceTree = "<group>"; };
+		C7EF43F828AB865900360150 /* TextEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextEditorView.swift; sourceTree = "<group>"; };
+		C7EF43FA28AE557A00360150 /* CardManagerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardManagerView.swift; sourceTree = "<group>"; };
+		C7EF43FC28AE5A9700360150 /* Buttons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Buttons.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -201,8 +232,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				C70D10EA28732FFB003A9899 /* Charts in Frameworks */,
+				C7439A9C28B230D6005446B0 /* AlertToast in Frameworks */,
 				C7DB2F36286AFCC1005C9519 /* MarkdownUI in Frameworks */,
 				C70D10E728732940003A9899 /* SwiftUICharts in Frameworks */,
+				C707717A28AF80A600148439 /* Alamofire in Frameworks */,
 				C7795463286AE1A400503F1A /* Markdown in Frameworks */,
 				C7DB2F30286AF64E005C9519 /* Markdown in Frameworks */,
 			);
@@ -277,8 +310,12 @@
 			isa = PBXGroup;
 			children = (
 				C79364C528587E1A0072AB9C /* HomeView.swift */,
+				C7439AA028B279DA005446B0 /* TaskView.swift */,
 				C79772522858AB630068BBC2 /* TaskItemView.swift */,
 				C797724F2858919A0068BBC2 /* HeroView.swift */,
+				C7EF43F128AA674100360150 /* StackManagerView.swift */,
+				C7EF43FA28AE557A00360150 /* CardManagerView.swift */,
+				C7EF43F628AB83E100360150 /* StackAppendView.swift */,
 				C79364C82858866C0072AB9C /* HeroItemView.swift */,
 				C70D111628758004003A9899 /* CardTypeinMarkdownView.swift */,
 				C70D11192875836F003A9899 /* SplitSentenceView.swift */,
@@ -290,6 +327,7 @@
 			isa = PBXGroup;
 			children = (
 				C7C75A61286B39E100B184EA /* MeView.swift */,
+				C7439A9728B224B8005446B0 /* UIDebugView.swift */,
 				C70D111028757E87003A9899 /* ModelDebugView.swift */,
 			);
 			path = MeView;
@@ -391,6 +429,8 @@
 				C70D10FE28747A7D003A9899 /* BlobShape.swift */,
 				C70D11042874806B003A9899 /* Blob.swift */,
 				C70D110128747AEF003A9899 /* AnimatableCGPointVector.swift */,
+				C7EF43F828AB865900360150 /* TextEditorView.swift */,
+				C7EF43FC28AE5A9700360150 /* Buttons.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -399,10 +439,16 @@
 			isa = PBXGroup;
 			children = (
 				C7DB2F2A286AEDFE005C9519 /* FlashCard.swift */,
+				C7EF43ED28AA5BC200360150 /* cardsDemo.csv */,
+				C7EF43EF28AA5BD400360150 /* cardsDemo.json */,
 				C7614A6628702DC60088E04A /* TaskItem.swift */,
 				C75A6703286D9ADF004C66C5 /* TopSearchModel.swift */,
 				C783B316286DC6A80024D5A6 /* FlashCardStack.swift */,
+				C7EF43E628AA21A700360150 /* FlashCardStackInHouse.swift.bak */,
 				C7E1341C286F2E960010F719 /* User.swift */,
+				C7EF43EB28AA418100360150 /* CloundData.swift */,
+				C7EF43F328AB77E200360150 /* AirMemoModel.xcdatamodeld */,
+				C7439A9D28B23E4B005446B0 /* TaskFactory.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -429,6 +475,8 @@
 				C7DB2F35286AFCC1005C9519 /* MarkdownUI */,
 				C70D10E628732940003A9899 /* SwiftUICharts */,
 				C70D10E928732FFB003A9899 /* Charts */,
+				C707717928AF80A600148439 /* Alamofire */,
+				C7439A9B28B230D6005446B0 /* AlertToast */,
 			);
 			productName = "AirMemo (iOS)";
 			productReference = C793649028587C5B0072AB9C /* AirMemo.app */;
@@ -528,6 +576,8 @@
 				C7DB2F34286AFCC1005C9519 /* XCRemoteSwiftPackageReference "MarkdownUI" */,
 				C70D10E528732940003A9899 /* XCRemoteSwiftPackageReference "ChartView" */,
 				C70D10E828732FFB003A9899 /* XCRemoteSwiftPackageReference "swiftui-charts" */,
+				C707717828AF80A600148439 /* XCRemoteSwiftPackageReference "Alamofire" */,
+				C7439A9A28B230D6005446B0 /* XCRemoteSwiftPackageReference "AlertToast" */,
 			);
 			productRefGroup = C793649128587C5B0072AB9C /* Products */;
 			projectDirPath = "";
@@ -548,7 +598,9 @@
 			files = (
 				C7CF3A19286477430083F55B /* Sample.m4a in Resources */,
 				C779545F2869F81500503F1A /* Montserrat in Resources */,
+				C7EF43EE28AA5BC200360150 /* cardsDemo.csv in Resources */,
 				C70D10F228746DF2003A9899 /* RespiratoryPhaseClassfier.mlproj in Resources */,
+				C7EF43F028AA5BD400360150 /* cardsDemo.json in Resources */,
 				C79364B528587C5C0072AB9C /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -592,7 +644,9 @@
 				C751F02F285B6CC200FF197A /* CardStackView.swift in Sources */,
 				C73CDE3028698C4900547FA9 /* TextStyle.swift in Sources */,
 				C783435E286DD55A0055B5BC /* CardShadowStyle.swift in Sources */,
+				C7EF43FB28AE557A00360150 /* CardManagerView.swift in Sources */,
 				C783B30B286DBBD80024D5A6 /* FlexView.swift in Sources */,
+				C7EF43F728AB83E100360150 /* StackAppendView.swift in Sources */,
 				C783B30E286DBC6B0024D5A6 /* ReadSize.swift in Sources */,
 				C70D11052874806B003A9899 /* Blob.swift in Sources */,
 				C7A4794228897C87006A7285 /* polar.swift in Sources */,
@@ -601,6 +655,8 @@
 				C7DB2F27286AE9AB005C9519 /* CardView.swift in Sources */,
 				C79772562858AFD80068BBC2 /* CardStackMiniView.swift.bak in Sources */,
 				C70D110E28756148003A9899 /* RespiratoryDemoView.swift in Sources */,
+				C7EF43F928AB865900360150 /* TextEditorView.swift in Sources */,
+				C7EF43FD28AE5A9700360150 /* Buttons.swift in Sources */,
 				C79364C628587E1A0072AB9C /* HomeView.swift in Sources */,
 				C7E1341D286F2E960010F719 /* User.swift in Sources */,
 				C79364C92858866C0072AB9C /* HeroItemView.swift in Sources */,
@@ -611,19 +667,26 @@
 				C751F031285C65C200FF197A /* FlipEffect.swift in Sources */,
 				C751F036286206F600FF197A /* MicrophoneMonitor.swift in Sources */,
 				C70D111728758004003A9899 /* CardTypeinMarkdownView.swift in Sources */,
+				C7EF43F228AA674100360150 /* StackManagerView.swift in Sources */,
+				C7439A9828B224B8005446B0 /* UIDebugView.swift in Sources */,
 				C7C75A5F286B39A100B184EA /* CommunityView.swift in Sources */,
 				C7834360286DE2A70055B5BC /* StackItemLargeView.swift in Sources */,
 				C7DB2F2B286AEDFE005C9519 /* FlashCard.swift in Sources */,
 				C7A4794828897D1D006A7285 /* RespiratoryPhaseClassfier.mlpackage in Sources */,
 				C79364B328587C5C0072AB9C /* ContentView.swift in Sources */,
+				C7439A9E28B23E4B005446B0 /* TaskFactory.swift in Sources */,
 				C75C95A5285B05F600A24FD7 /* Vibration.swift in Sources */,
 				C783B308286D9D8B0024D5A6 /* TopSearchView.swift in Sources */,
 				C70D10FF28747A7D003A9899 /* BlobShape.swift in Sources */,
 				C79364B128587C5C0072AB9C /* AirMemoApp.swift in Sources */,
+				C7439AA128B279DA005446B0 /* TaskView.swift in Sources */,
+				C7EF43E728AA21A700360150 /* FlashCardStackInHouse.swift.bak in Sources */,
 				C70D111128757E87003A9899 /* ModelDebugView.swift in Sources */,
+				C7EF43EC28AA418100360150 /* CloundData.swift in Sources */,
 				C70D111A2875836F003A9899 /* SplitSentenceView.swift in Sources */,
 				C75A6706286D9C53004C66C5 /* FlexView.swift.bak in Sources */,
 				C76803672872E022004E5837 /* Icon.swift in Sources */,
+				C7EF43F528AB77E300360150 /* AirMemoModel.xcdatamodeld in Sources */,
 				C73F1B67286E062D001AF442 /* SetViewsStyle.swift in Sources */,
 				C7834362286DEB7F0055B5BC /* ButtonStyle.swift in Sources */,
 				C7E1341F286F37690010F719 /* TableItemView.swift in Sources */,
@@ -644,8 +707,10 @@
 			files = (
 				C7C75A63286B39E100B184EA /* MeView.swift in Sources */,
 				C79772542858AB630068BBC2 /* TaskItemView.swift in Sources */,
+				C7439AA228B279DA005446B0 /* TaskView.swift in Sources */,
 				C70D110028747A7D003A9899 /* BlobShape.swift in Sources */,
 				C783B31C286DCC590024D5A6 /* FlashCardStackMiniView.swift in Sources */,
+				C7439A9F28B23E4B005446B0 /* TaskFactory.swift in Sources */,
 				C72A6FFE2862F7BE00C2B8DD /* RespiratoryView.swift.bak in Sources */,
 				C783B30C286DBBD80024D5A6 /* FlexView.swift in Sources */,
 				C70D10FC287473E8003A9899 /* GuideView.swift in Sources */,
@@ -654,6 +719,7 @@
 				C797725B2858BE530068BBC2 /* MemoView.swift in Sources */,
 				C76803682872E022004E5837 /* Icon.swift in Sources */,
 				C783B319286DCBE40024D5A6 /* CardStackView.swift in Sources */,
+				C7439A9928B224B8005446B0 /* UIDebugView.swift in Sources */,
 				C79772572858AFD80068BBC2 /* CardStackMiniView.swift.bak in Sources */,
 				C79364C728587E1A0072AB9C /* HomeView.swift in Sources */,
 				C79364CA2858866C0072AB9C /* HeroItemView.swift in Sources */,
@@ -1073,6 +1139,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		C707717828AF80A600148439 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.0.0;
+			};
+		};
 		C70D10E528732940003A9899 /* XCRemoteSwiftPackageReference "ChartView" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/AppPear/ChartView";
@@ -1087,6 +1161,14 @@
 			requirement = {
 				branch = master;
 				kind = branch;
+			};
+		};
+		C7439A9A28B230D6005446B0 /* XCRemoteSwiftPackageReference "AlertToast" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/elai950/AlertToast.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
 			};
 		};
 		C7795461286AE1A400503F1A /* XCRemoteSwiftPackageReference "swiftui-markdown" */ = {
@@ -1108,6 +1190,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		C707717928AF80A600148439 /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C707717828AF80A600148439 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
 		C70D10E628732940003A9899 /* SwiftUICharts */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = C70D10E528732940003A9899 /* XCRemoteSwiftPackageReference "ChartView" */;
@@ -1117,6 +1204,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = C70D10E828732FFB003A9899 /* XCRemoteSwiftPackageReference "swiftui-charts" */;
 			productName = Charts;
+		};
+		C7439A9B28B230D6005446B0 /* AlertToast */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C7439A9A28B230D6005446B0 /* XCRemoteSwiftPackageReference "AlertToast" */;
+			productName = AlertToast;
 		};
 		C7795462286AE1A400503F1A /* Markdown */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -1134,6 +1226,19 @@
 			productName = MarkdownUI;
 		};
 /* End XCSwiftPackageProductDependency section */
+
+/* Begin XCVersionGroup section */
+		C7EF43F328AB77E200360150 /* AirMemoModel.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				C7EF43F428AB77E300360150 /* AirMemoModel.xcdatamodel */,
+			);
+			currentVersion = C7EF43F428AB77E300360150 /* AirMemoModel.xcdatamodel */;
+			path = AirMemoModel.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
 	};
 	rootObject = C793648428587C5A0072AB9C /* Project object */;
 }

@@ -1,0 +1,21 @@
+//
+//  FlashCardInHouse.swift
+//  AirMemo (iOS)
+//
+//  Created by Tanshow on 2022/8/15.
+//
+
+import Foundation
+
+class FlashCardStackInHouse {
+  let id: String
+  var cards: [FlashCard]
+  var coverURL: String
+  
+  init(id: String, cards: [FlashCard], coverURL: String) {
+    self.id = id
+    self.cards = cards
+    self.coverURL = coverURL
+  }
+  
+}

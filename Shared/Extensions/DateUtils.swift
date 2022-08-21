@@ -15,7 +15,28 @@ extension Date {
     return df.string(from: self)
   }
   
+  static func dateDiff(start: Date, end: Date) -> Int {
+    // 计算两个日期差，返回相差天数
+    
+    let format = "yyyy-MM-dd"
+    
+    let formatter = DateFormatter()
+    let calendar = Calendar.current
+    formatter.dateFormat = format
+    
+    // 开始日期
+    let startDate = formatter.date(from: start.getDateString(format: format))
+    
+    // 结束日期
+    let endDate = formatter.date(from: end.getDateString(format: format))
+    let diff: DateComponents = calendar.dateComponents([.day], from: startDate!, to: endDate!)
+    return diff.day!
+  }
+  
+  
 }
+
+//print(Date.dateDiff(start: Date(), end: Date(timeIntervalSinceNow: 1280)))
 
 
 /*

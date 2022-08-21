@@ -17,6 +17,8 @@ enum IconSize: CGFloat {
   case large = 24
   case xlarge = 32
   case xxlarge = 36
+  case xxxlarge = 48
+  case xxxxlarge = 56
 }
 
 struct Icon: View {

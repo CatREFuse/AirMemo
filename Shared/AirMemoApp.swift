@@ -9,9 +9,13 @@ import SwiftUI
 
 @main
 struct AirMemoApp: App {
-    var body: some Scene {
-        WindowGroup {
-            ContentView()
-        }
+  
+  let CloudDataManager = CloudData.shared
+  
+  var body: some Scene {
+    WindowGroup {
+      ContentView()
+        .environment(\.managedObjectContext, CloudDataManager.container.viewContext)
     }
+  }
 }

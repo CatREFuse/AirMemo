@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="20086" systemVersion="21F79" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="CardInHouse" representedClassName="CardInHouse" syncable="YES" codeGenerationType="class">
+        <attribute name="backContent" optional="YES" attributeType="String"/>
+        <attribute name="cardState" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="count" optional="YES" attributeType="Integer 16" minValueString="0" maxValueString="5" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="frontContent" optional="YES" attributeType="String"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="update" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="stack" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="StackInHouse" inverseName="cards" inverseEntity="StackInHouse"/>
+    </entity>
+    <entity name="StackInHouse" representedClassName="StackInHouse" syncable="YES" codeGenerationType="class">
+        <attribute name="coverURL" optional="YES" attributeType="String"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="title" optional="YES" attributeType="String"/>
+        <attribute name="update" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="cards" optional="YES" toMany="YES" deletionRule="Nullify" ordered="YES" destinationEntity="CardInHouse" inverseName="stack" inverseEntity="CardInHouse"/>
+    </entity>
+    <elements>
+        <element name="StackInHouse" positionX="-45" positionY="0" width="128" height="104"/>
+        <element name="CardInHouse" positionX="-45" positionY="27" width="128" height="134"/>
+    </elements>
+</model>

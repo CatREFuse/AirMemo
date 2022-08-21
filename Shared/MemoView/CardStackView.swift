@@ -13,27 +13,21 @@ struct CardStackView: View {
   
   @State var cards: [FlashCard]
   
-
   @State var currentIndex: Int = 0  // 当前的卡片 index
 
   @State var isSelecting = false  // 是否进入卡片划走的阈值
   @State var isSwitching = false  // 卡片动画动画触发
-  @State var isFlipped = false
-  
-  @State var cardShouldScroll = true
-  
-  
-  var onFinish: () -> Void = {}
+  @State var isFlipped = false  // 当前卡片的状态
+  @Binding var isFinished: Bool  // 是否翻完
 
-  
-  private let sensitivity: CGFloat = 50
+
   
   // 处理下一张
   func handleNext(){
     withAnimation(.spring(response: self.isSwitching ? 0.75 : 0.25, dampingFraction: 0.6, blendDuration: 0.25)) {
       currentIndex += 1
       if self.currentIndex == self.$cards.count {
-        self.onFinish()
+        self.isFinished = true
       }
     }
   }
@@ -51,8 +45,14 @@ struct CardStackView: View {
     }
   }
   
+  // 手势相关
   @GestureState var dragTransition: CGSize = .zero
-  
+  let sensitivity: CGFloat = 50
+  var percent: CGFloat {
+    get {
+      dragTransition.width / sensitivity
+    }
+  }
   var drag: some Gesture {
     
     DragGesture(minimumDistance: 20)
@@ -86,9 +86,9 @@ struct CardStackView: View {
     
   }
   
+  // 主 UI
   var body: some View {
     VStack {
-      
       ZStack {
         ForEach(self.cards.reversed(), id: \.index){
           card in
@@ -100,12 +100,12 @@ struct CardStackView: View {
             // +2：下两张卡片，旋转 8 度叠放在底部，不透明度为 0
             
             CardView(card: card)
-            //            Text("placeholder")
+            
               .rotationEffect( {
-                if (card.index == self.currentIndex - 1) { return .degrees(-12) }
+                if (card.index <= self.currentIndex - 1) { return .degrees(-12) }
                 if (card.index == self.currentIndex) { return .degrees(self.dragTransition.width / 15)}
                 if (card.index == self.currentIndex + 1) { return .degrees(4)}
-                if (card.index == self.currentIndex + 2) { return .degrees(8) }
+                if (card.index >= self.currentIndex + 2) { return .degrees(8) }
                 return .degrees(0)
               }() )
             
@@ -126,23 +126,21 @@ struct CardStackView: View {
                 self.isSwitching = (value.width == 0)
                 self.isSelecting = abs(value.width) <= self.sensitivity ? false : true
               }
-            
-            
           }
-          
         }
       }
+      Spacer()
     }
   }
 }
 
+
+// 预览
 struct CardStackView_Previews: PreviewProvider {
-  
   static var previews: some View {
-    CardStackView(cards: cardsGenerator())
-    CardStackView(cards: cardsGenerator())
+    CardStackView(cards: cardsGenerator(), isFinished: .constant(false) )
+    CardStackView(cards: cardsGenerator(), isFinished: .constant(false))
       .preferredColorScheme(.dark)
-    
   }
 }
 

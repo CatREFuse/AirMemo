@@ -55,17 +55,12 @@ struct MemoView: View {
             .opacity(isFinished ? 1 : 0)
             .offset(y: isFinished ? 0 : 200)
             .scaleEffect(isFinished ? 1 : 0.5)
-              
           
           CardStackView(
             cards: cardsGenerator(),
-            onFinish: {
-              withAnimation(.easeInOut(duration: 0.4)){
-                self.isFinished = true
-                
-              }
-            }
+            isFinished: $isFinished
           )
+          
         }
       }
       

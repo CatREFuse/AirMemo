@@ -56,6 +56,15 @@ struct MeView: View {
             
           }
           
+          VStack {
+            NavigationLink(destination: { UIDebugView() }) {
+              TableItemView(title: "UI 调试工具") {
+                Icon("terminal-fill", size: .regular)
+                  .foregroundColor(Color("TextTertiary"))
+              }
+            }
+          }
+          
           VStack(spacing: 36) {
             TableItemView(title: "退出登录", iconName: "logout-circle-r-line")
           }

@@ -25,22 +25,22 @@ class FlashCardStack {
   let id: String
   let title: String
   let author: String
-  let amount: Int
-  let price: Price
-  let updateTime: Date
-  let coverURL: String
-  let description: String
+  var amount: Int
+  var price: Price
+  var updateTime: Date
+  var coverURL: String
+  var description: String
   
   init(id: String, title: String, author: String, amount: Int, price: Price, updateTime: Date, coverURL: String, description: String) {
-    self.id = id
-    self.title = title
-    self.author = author
-    self.amount = amount
-    self.price = price
-    self.updateTime = updateTime
-    self.coverURL = coverURL
+    self.id = id  // 卡组 ID
+    self.title = title  // 卡组名称
+    self.author = author  // 卡组作者
+    self.amount = amount  // 卡组数量
+    self.price = price  // 卡组价格
+    self.updateTime = updateTime  // 最后一次更新时间
+    self.coverURL = coverURL  // 封面图片 URL
     
-    self.description = description
+    self.description = description  // 卡组简介
     
     
   }
@@ -52,6 +52,8 @@ class FlashCardStack {
       return df.string(from: self.updateTime)
     }
   }
+  
+  
 }
 
 class CommunityFlashCardStacksModel: ObservableObject {

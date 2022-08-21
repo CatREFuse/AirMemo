@@ -95,6 +95,6 @@ struct CardView_Previews: PreviewProvider {
         Color("BgBase").ignoresSafeArea()
         CardView(card: FlashCard(frontContent: "# 正面", backContent: "# 反面", index: 1, cardState: .suspend))
       }
-      CardStackView(cards: cardsGenerator())
+      CardStackView(cards: cardsGenerator(), isFinished: .constant(false))
     }
 }
