@@ -78,8 +78,12 @@ struct StackManagerView: View {
   }
   
   func removeStack(at offsets: IndexSet) {
+    
     for index in offsets {
       let stack = stackInHouse[index]
+      if let id = stack.id {
+        TaskFactory.remove(stackId: id)
+      }
       viewContext.delete(stack)
     }
     try? viewContext.save()

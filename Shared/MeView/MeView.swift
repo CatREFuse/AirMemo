@@ -77,8 +77,9 @@ struct MeView: View {
         
       }
       .background(Color("BgBase"))
-      .navigationTitle("我的")
+      .navigationBarTitle("我的")
     }
+    .navigationViewStyle(StackNavigationViewStyle())
   }
   
 }

@@ -20,28 +20,39 @@ enum RespiratoryPhase {
 
 
 enum RespiratoryState: Int {
+  case peace = 8
   case fit = 10
   case faster = 15
   case excess = 18
   
   var color: Color {
-    get {
       switch self {
-      case .fit: return Color("Sky500")
+      case .peace: return Color("Sky500")
+      case .fit: return Color.green
       case .faster: return Color.orange
       case .excess: return Color.red
       }
+  }
+  
+  var hue: Double {
+    switch self {
+    case .peace: return 0
+    case .fit: return -60
+    case .faster: return -160
+    case .excess: return -200
     }
   }
   
-  mutating func next() {
+  var duration: Double {
     switch self {
+    case .peace:
+      return 24
     case .fit:
-      self = .faster
+      return 20
     case .faster:
-      self = .excess
+      return 16
     case .excess:
-      self = .fit
+      return 12
     }
   }
 }
@@ -56,14 +67,12 @@ struct RespiratoryDemoView: View {
     ZStack {
       VStack(spacing: 0) {
         Spacer()
-        BlobDemoView(respiratoryState: $respiratoryState)
+//        BlobDemoView(respiratoryState: $respiratoryState)
       }.ignoresSafeArea()
       VStack(spacing: 0) {
         Spacer()
         RPMView(respiratoryState: $respiratoryState)
-          .onTapGesture {
-            self.respiratoryState.next()
-          }
+          
         if respiratoryState == .excess {
           Button(action: {self.showGuide = true}, label: {
             Text("呼吸引导")
@@ -91,56 +100,56 @@ struct RespiratoryDemoView_Previews: PreviewProvider {
 }
 
 
-struct BlobDemoView: View {
-  
-  
-  @State var width: CGFloat = 300
-  @State var phase: RespiratoryPhase = .inhale
-  
-  @Binding var respiratoryState: RespiratoryState
-  
-  var body: some View {
-    VStack
-    {
-      // 展示页
-      switch respiratoryState {
-      case .fit:
-        
-        Blob(fillColor: .clear,strokeColor: RespiratoryState.fit.color, strokeWidth: 12, minGrowth: 8, edges: 12)
-          .frame(width: width, height: width, alignment: .center)
-          .onAppear {
-            self.width = 300
-            withAnimation(.easeInOut(duration: Double(60 / RespiratoryState.fit.rawValue / 2)).repeatForever()) {
-              self.width = 700
-            }
-          }
-      case .faster:
-        Blob(fillColor: .clear,strokeColor: RespiratoryState.faster.color.opacity(0.4), strokeWidth: 12, minGrowth: 8, edges: 12)
-          .frame(width: width, height: width, alignment: .center)
-          .onAppear {
-            self.width = 300
-            withAnimation(.easeInOut(duration: Double(60 / RespiratoryState.faster.rawValue / 2)).repeatForever()) {
-              self.width = 700
-            }
-          }
-      case .excess:
-        Blob(fillColor: .clear,strokeColor: RespiratoryState.excess.color, strokeWidth: 12, minGrowth: 8, edges: 12)
-          .frame(width: width, height: width, alignment: .center)
-          .onAppear {
-            self.width = 300
-            withAnimation(.easeInOut(duration: Double(60 / RespiratoryState.excess.rawValue / 2)).repeatForever()) {
-              self.width = 700
-            }
-          }
-      }
-      
-      
-    }
-    .frame(width: UIScreen.main.bounds.width, height: 0.6 * UIScreen.main.bounds.width, alignment: .center)
-    .offset(x: 0, y: 0.6 * UIScreen.main.bounds.width)
-    
-  }
-}
+//struct BlobDemoView: View {
+//  
+//  
+//  @State var width: CGFloat = 300
+//  @State var phase: RespiratoryPhase = .inhale
+//  
+//  @Binding var respiratoryState: RespiratoryState
+//  
+//  var body: some View {
+//    VStack
+//    {
+//      // 展示页
+//      switch respiratoryState {
+//      case .fit:
+//        
+//        Blob(fillColor: .clear,strokeColor: RespiratoryState.fit.color, strokeWidth: 12, minGrowth: 8, edges: 12)
+//          .frame(width: width, height: width, alignment: .center)
+//          .onAppear {
+//            self.width = 300
+//            withAnimation(.easeInOut(duration: Double(60 / RespiratoryState.fit.rawValue / 2)).repeatForever()) {
+//              self.width = 700
+//            }
+//          }
+//      case .faster:
+//        Blob(fillColor: .clear,strokeColor: RespiratoryState.faster.color.opacity(0.4), strokeWidth: 12, minGrowth: 8, edges: 12)
+//          .frame(width: width, height: width, alignment: .center)
+//          .onAppear {
+//            self.width = 300
+//            withAnimation(.easeInOut(duration: Double(60 / RespiratoryState.faster.rawValue / 2)).repeatForever()) {
+//              self.width = 700
+//            }
+//          }
+//      case .excess:
+//        Blob(fillColor: .clear,strokeColor: RespiratoryState.excess.color, strokeWidth: 12, minGrowth: 8, edges: 12)
+//          .frame(width: width, height: width, alignment: .center)
+//          .onAppear {
+//            self.width = 300
+//            withAnimation(.easeInOut(duration: Double(60 / RespiratoryState.excess.rawValue / 2)).repeatForever()) {
+//              self.width = 700
+//            }
+//          }
+//      }
+//      
+//      
+//    }
+//    .frame(width: UIScreen.main.bounds.width, height: 0.6 * UIScreen.main.bounds.width, alignment: .center)
+//    .offset(x: 0, y: 0.6 * UIScreen.main.bounds.width)
+//    
+//  }
+//}
 
 struct RPMView: View {
   

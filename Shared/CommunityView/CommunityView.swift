@@ -147,7 +147,7 @@ struct CommunityView: View {
         }.padding(.horizontal, 24)
           .offset(y: -72)
       }
-      .navigationTitle("卡组社区")
+      .navigationBarTitle("卡组社区")
       .background(Color("BgBase"))
     }
   }

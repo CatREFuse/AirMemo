@@ -7,10 +7,13 @@
 
 import SwiftUI
 import MarkdownUI
+import CoreData
 
-let style = MarkdownStyle(font: .custom("Montserrat", size: 16), foregroundColor: Color("TextMain"), measurements: .init(codeFontScale: 0.8))
 
-struct CardView: View {
+
+
+
+struct CardView<FrontContent: View, BackContent: View>: View {
   
   func flipCard() {
     
@@ -20,14 +23,11 @@ struct CardView: View {
     
   }
   
-  
-  var card: FlashCard
-
-  
   @State var cardFlipped = true
   @State var flipToggle = false
   
-
+  var frontView: () -> FrontContent
+  var backView: () -> BackContent
   
   var body: some View {
     VStack {
@@ -36,28 +36,16 @@ struct CardView: View {
         Text(cardFlipped ? "背面" : "正面")
           .textColor("TextTertiary")
         Spacer()
-        Icon("volume-down-line", size: .large)
-          .foregroundColor(Color("TextTertiary"))
+//        Icon("volume-down-line", size: .large)
+//          .foregroundColor(Color("TextTertiary"))
       }
       .rotation3DEffect(.degrees(cardFlipped ? 180 : 0), axis: (x: 0, y: 1, z: 0))
       
       if cardFlipped {
-        ScrollView {
-          VStack {
-            Markdown(card.backContent)
-              .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
-            .markdownStyle(style)
-            Spacer()
-          }
-        }
+        backView()
+          .rotation3DEffect(.degrees(cardFlipped ? 180 : 0), axis: (x: 0, y: 1, z: 0))
       } else {
-        ScrollView {
-          VStack {
-            Markdown(card.frontContent)
-              .markdownStyle(style)
-            Spacer()
-          }
-        }
+        frontView()
       }
  
       Spacer()
@@ -93,8 +81,63 @@ struct CardView_Previews: PreviewProvider {
     static var previews: some View {
       ZStack {
         Color("BgBase").ignoresSafeArea()
-        CardView(card: FlashCard(frontContent: "# 正面", backContent: "# 反面", index: 1, cardState: .suspend))
+        CardInHouseView()
       }
-      CardStackView(cards: cardsGenerator(), isFinished: .constant(false))
     }
+}
+
+struct CardPreView: View {
+  
+  let style = MarkdownStyle(font: .custom("Montserrat", size: 16), foregroundColor: Color("TextMain"), measurements: .init(codeFontScale: 0.8))
+  
+  var frontContent: String
+  var backContent: String
+  
+  var body: some View {
+    CardView(frontView: {
+      Markdown(frontContent)
+        .markdownStyle(style)
+    }, backView: {
+      Markdown(backContent)
+        .markdownStyle(style)
+    })
+    .multilineTextAlignment(.leading)
+  }
+}
+
+struct CardInHouseView: View {
+  var cardInHouse: CardInHouse?
+  
+  var body: some View {
+    CardPreView(frontContent: cardInHouse?.frontContent ?? "N/A" , backContent: cardInHouse?.backContent ?? "N/A")
+  
+  }
+}
+
+
+enum CardState {
+  case suspend
+  case solved
+  case waiting
+}
+
+class Card: Identifiable {
+  var index: Int
+  var cardInHouse: CardInHouse?
+  
+  var cardState = CardState.suspend
+  
+  var frontContent: String { cardInHouse?.frontContent ?? "N/A" }
+  var backContent: String { cardInHouse?.backContent ?? "N/A" }
+  
+  let viewContext = CloudData.shared.container.viewContext
+  
+  init(cardID: UUID, index: Int) {
+    let cardRequest = NSFetchRequest<CardInHouse>(entityName: "CardInHouse")
+    cardRequest.predicate = NSPredicate(format: "id == %@", cardID as CVarArg)
+    let card = try? viewContext.fetch(cardRequest).first
+    self.index = index
+    self.cardInHouse = card
+  }
+  
 }

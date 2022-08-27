@@ -7,17 +7,33 @@
 
 import SwiftUI
 import AlertToast
+import Alamofire
+import CoreData
 
 struct UIDebugView: View {
   
   @State var showToast = false
+  @State var showText: String = "运行完毕"
   
   var body: some View {
     ScrollView {
       VStack {
         HStack(spacing: 16) {
-          Button(action: { showToast = true }) {
-            ToolItem()
+          
+          Button(action: {
+            DemoDataLoader().loadDemo()
+            showText = "✅ 加载卡组完毕"
+            showToast = true
+          }) {
+            ToolItem(iconName: "bx-down-arrow-alt", title: "载入卡组")
+          }
+          
+          Button(action: {
+            TaskFactory().generateTask()
+            showText = "✅ 已重新生成任务"
+            showToast = true
+          }) {
+            ToolItem(iconName: "bx-history", title: "重新生成任务")
           }
         }
       }
@@ -28,10 +44,12 @@ struct UIDebugView: View {
     .background(Color("BgBase"))
     .toast(isPresenting: $showToast) {
       
-      AlertToast(displayMode: .banner(.pop), type: .regular, title: "运行结束", style: .style(backgroundColor: Color("BgCard")))
+      AlertToast(displayMode: .banner(.pop), type: .regular, title: showText, style: .style(backgroundColor: Color("BgCard")))
       
     }
   }
+  
+
 }
 
 
@@ -59,3 +77,52 @@ struct ToolItem: View {
     
   }
 }
+
+
+
+
+class DemoJsonModel: Encodable, Decodable {
+  var index: String
+  var frontContent: String
+  var backContent: String
+}
+
+class DemoDataLoader {
+  
+  let demoLoadedKey = "demoLoadedKey"
+  let demoURL = "https://cdn.catrefuse.com/cardsDemo.json"
+  init() {}
+  
+  func loadDemo() {
+    AF.request(demoURL, method: .get)
+      .responseDecodable(of: [DemoJsonModel].self) { res in
+        let demo = res.value ?? []
+        
+        let viewContext = CloudData.shared.container.viewContext
+        
+        let newStack = StackInHouse(context: viewContext)
+        newStack.title = "设计心理学"
+        newStack.id = UUID()
+        newStack.update = Date()
+        
+        try? viewContext.save()
+        
+        for item in demo {
+          let newCard = CardInHouse(context: viewContext)
+          newCard.update = Date()
+          newCard.count = 0
+          newCard.cardState = 0
+          newCard.frontContent = item.frontContent
+          newCard.backContent = item.backContent
+          newCard.id = UUID()
+          newCard.stack = newStack
+          
+        }
+        try? viewContext.save()
+   
+        
+      }
+  }
+    
+}
+

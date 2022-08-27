@@ -55,7 +55,7 @@ struct CardTypeinMarkdownView: View {
           .disabled(text.isEmpty)
         }
         .padding(24)
-        .navigationTitle("卡片录入")
+        .navigationBarTitle("卡片录入")
         .accentColor(Color("Sky500"))
         
       }
@@ -97,7 +97,7 @@ struct BackTypeinView: View {
     }
     .accentColor(Color("Sky500"))
     .padding(24)
-    .navigationTitle("反面录入")
+    .navigationBarTitle("反面录入")
   }
 }
 
@@ -125,7 +125,7 @@ struct SplitWordView: View {
     get {
       var buffer = ""
       for i in 0..<result.count {
-        buffer += tappedIndex[i] ? String(repeating: "_", count: result[i].value.count) : result[i].value
+        buffer += tappedIndex[i] ? String(repeating: "__", count: result[i].value.count) : result[i].value
       }
       return buffer
     }
@@ -158,6 +158,7 @@ struct SplitWordView: View {
   
   var body: some View {
     VStack {
+      ScrollView {
       if showFlex {
         FlexView(data: $result) { item in
           VStack {
@@ -188,13 +189,15 @@ struct SplitWordView: View {
       } else { ProgressView() }
       
       Spacer()
+      
+      }
       NavigationLink(destination: { CardPreview(stack: stack ,frontText: frontText, backText: originText, onDismiss: onDismiss) }) {
         Icon("checkbox-circle-fill", size: .xxxxlarge)
           .foregroundColor(Color("Sky500"))
-      }
+    }
     }
     .padding(24)
-    .navigationTitle("分词挖空")
+    .navigationBarTitle("分词挖空")
     .onAppear {
       reset()
       updateJieba()
@@ -230,7 +233,7 @@ struct CardPreview: View {
     ZStack {
       Color("BgBase").ignoresSafeArea()
       VStack {
-        CardView(card: FlashCard(frontContent: frontText, backContent: backText, index: 0, cardState: .suspend))
+        CardPreView(frontContent: frontText, backContent: backText)
         Button(action: {
           saveCard()
           onDismiss()
@@ -239,7 +242,7 @@ struct CardPreview: View {
         .foregroundColor(Color("Sky500")) }
       }
     }
-    .navigationTitle("卡片预览")
+    .navigationBarTitle("卡片预览")
   }
   
 }

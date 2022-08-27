@@ -19,7 +19,7 @@ struct CardManagerView: View {
   
   func removeCard(at offsets: IndexSet) {
     for index: IndexSet.Element in offsets {
-      let card = cardInHouse[index]
+      let card = cardInHouse.filter({$0.stack?.id == stack.id})[index]
       viewContext.delete(card)
     }
     try? viewContext.save()
@@ -68,7 +68,7 @@ struct CardManagerView: View {
       })
       .foregroundColor(Color("TintColor"))
     }
-    .navigationTitle(stack.title ?? "卡片管理")
+    .navigationBarTitle(stack.title ?? "卡片管理")
   }
 }
 

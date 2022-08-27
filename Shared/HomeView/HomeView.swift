@@ -61,13 +61,6 @@ struct HomeView: View {
                 .foregroundColor(.gray)
             }
             
-//            ForEach(taskItems, id: \.uuid) { item in
-//              TaskItemView(taskItem: item)
-//                .onTapGesture {
-//                  showMemoView = true
-//                }
-//              .fullScreenCover(isPresented: $showMemoView, content: MemoView.init)
-//            }
             TaskView()
             
             
@@ -79,7 +72,7 @@ struct HomeView: View {
         
       }
       .background(Color("BgBase"))
-      .navigationTitle("AirMemo")
+      .navigationBarTitle("AirMemo")
     }
     
   }

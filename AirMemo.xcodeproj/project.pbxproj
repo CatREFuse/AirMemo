@@ -30,6 +30,10 @@
 		C70D111828758004003A9899 /* CardTypeinMarkdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C70D111628758004003A9899 /* CardTypeinMarkdownView.swift */; };
 		C70D111A2875836F003A9899 /* SplitSentenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C70D11192875836F003A9899 /* SplitSentenceView.swift */; };
 		C70D111B2875836F003A9899 /* SplitSentenceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C70D11192875836F003A9899 /* SplitSentenceView.swift */; };
+		C71D202128B8DC96005038B5 /* DispresionCircleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C71D202028B8DC96005038B5 /* DispresionCircleView.swift */; };
+		C71D202228B8DC96005038B5 /* DispresionCircleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C71D202028B8DC96005038B5 /* DispresionCircleView.swift */; };
+		C71D202428B9054F005038B5 /* WaveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C71D202328B9054F005038B5 /* WaveView.swift */; };
+		C71D202528B9054F005038B5 /* WaveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C71D202328B9054F005038B5 /* WaveView.swift */; };
 		C72A6FFD2862F7BE00C2B8DD /* RespiratoryView.swift.bak in Sources */ = {isa = PBXBuildFile; fileRef = C72A6FFC2862F7BE00C2B8DD /* RespiratoryView.swift.bak */; };
 		C72A6FFE2862F7BE00C2B8DD /* RespiratoryView.swift.bak in Sources */ = {isa = PBXBuildFile; fileRef = C72A6FFC2862F7BE00C2B8DD /* RespiratoryView.swift.bak */; };
 		C73CDE3028698C4900547FA9 /* TextStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C73CDE2F28698C4900547FA9 /* TextStyle.swift */; };
@@ -110,14 +114,20 @@
 		C7CF3A202864CA150083F55B /* MicView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C751F037286207DE00FF197A /* MicView.swift */; };
 		C7DB2F27286AE9AB005C9519 /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7DB2F26286AE9AB005C9519 /* CardView.swift */; };
 		C7DB2F28286AE9AB005C9519 /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7DB2F26286AE9AB005C9519 /* CardView.swift */; };
-		C7DB2F2B286AEDFE005C9519 /* FlashCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7DB2F2A286AEDFE005C9519 /* FlashCard.swift */; };
+		C7DB2F2B286AEDFE005C9519 /* FlashCard.swift.bak in Sources */ = {isa = PBXBuildFile; fileRef = C7DB2F2A286AEDFE005C9519 /* FlashCard.swift.bak */; };
 		C7DB2F30286AF64E005C9519 /* Markdown in Frameworks */ = {isa = PBXBuildFile; productRef = C7DB2F2F286AF64E005C9519 /* Markdown */; };
 		C7DB2F36286AFCC1005C9519 /* MarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = C7DB2F35286AFCC1005C9519 /* MarkdownUI */; };
+		C7E06B3728B9142400F8D19E /* WaveSeaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E06B3628B9142400F8D19E /* WaveSeaView.swift */; };
+		C7E06B3828B9142400F8D19E /* WaveSeaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E06B3628B9142400F8D19E /* WaveSeaView.swift */; };
+		C7E06B3A28B9148F00F8D19E /* HexColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E06B3928B9148F00F8D19E /* HexColor.swift */; };
+		C7E06B3B28B9148F00F8D19E /* HexColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E06B3928B9148F00F8D19E /* HexColor.swift */; };
+		C7E06B3D28B9F54F00F8D19E /* AnimatableGradient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E06B3C28B9F54F00F8D19E /* AnimatableGradient.swift */; };
+		C7E06B3E28B9F54F00F8D19E /* AnimatableGradient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E06B3C28B9F54F00F8D19E /* AnimatableGradient.swift */; };
 		C7E1341B286EDB550010F719 /* StackItemSmallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E1341A286EDB550010F719 /* StackItemSmallView.swift */; };
 		C7E1341D286F2E960010F719 /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E1341C286F2E960010F719 /* User.swift */; };
 		C7E1341F286F37690010F719 /* TableItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E1341E286F37690010F719 /* TableItemView.swift */; };
 		C7EF43E728AA21A700360150 /* FlashCardStackInHouse.swift.bak in Sources */ = {isa = PBXBuildFile; fileRef = C7EF43E628AA21A700360150 /* FlashCardStackInHouse.swift.bak */; };
-		C7EF43EC28AA418100360150 /* CloundData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7EF43EB28AA418100360150 /* CloundData.swift */; };
+		C7EF43EC28AA418100360150 /* CloudData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7EF43EB28AA418100360150 /* CloudData.swift */; };
 		C7EF43EE28AA5BC200360150 /* cardsDemo.csv in Resources */ = {isa = PBXBuildFile; fileRef = C7EF43ED28AA5BC200360150 /* cardsDemo.csv */; };
 		C7EF43F028AA5BD400360150 /* cardsDemo.json in Resources */ = {isa = PBXBuildFile; fileRef = C7EF43EF28AA5BD400360150 /* cardsDemo.json */; };
 		C7EF43F228AA674100360150 /* StackManagerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7EF43F128AA674100360150 /* StackManagerView.swift */; };
@@ -157,6 +167,8 @@
 		C70D111628758004003A9899 /* CardTypeinMarkdownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardTypeinMarkdownView.swift; sourceTree = "<group>"; };
 		C70D11192875836F003A9899 /* SplitSentenceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplitSentenceView.swift; sourceTree = "<group>"; };
 		C70D111C2876E442003A9899 /* 💡说明文档.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "💡说明文档.md"; sourceTree = "<group>"; };
+		C71D202028B8DC96005038B5 /* DispresionCircleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DispresionCircleView.swift; sourceTree = "<group>"; };
+		C71D202328B9054F005038B5 /* WaveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveView.swift; sourceTree = "<group>"; };
 		C72A6FFC2862F7BE00C2B8DD /* RespiratoryView.swift.bak */ = {isa = PBXFileReference; lastKnownFileType = text; path = RespiratoryView.swift.bak; sourceTree = "<group>"; };
 		C73CDE2F28698C4900547FA9 /* TextStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextStyle.swift; sourceTree = "<group>"; };
 		C73F1B66286E062D001AF442 /* SetViewsStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetViewsStyle.swift; sourceTree = "<group>"; };
@@ -210,12 +222,15 @@
 		C7CF3A1828646F760083F55B /* Sample.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = Sample.m4a; sourceTree = "<group>"; };
 		C7CF3A1A28647FDF0083F55B /* SoundClassfier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundClassfier.swift; sourceTree = "<group>"; };
 		C7DB2F26286AE9AB005C9519 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
-		C7DB2F2A286AEDFE005C9519 /* FlashCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashCard.swift; sourceTree = "<group>"; };
+		C7DB2F2A286AEDFE005C9519 /* FlashCard.swift.bak */ = {isa = PBXFileReference; lastKnownFileType = text; path = FlashCard.swift.bak; sourceTree = "<group>"; };
+		C7E06B3628B9142400F8D19E /* WaveSeaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveSeaView.swift; sourceTree = "<group>"; };
+		C7E06B3928B9148F00F8D19E /* HexColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HexColor.swift; sourceTree = "<group>"; };
+		C7E06B3C28B9F54F00F8D19E /* AnimatableGradient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatableGradient.swift; sourceTree = "<group>"; };
 		C7E1341A286EDB550010F719 /* StackItemSmallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StackItemSmallView.swift; sourceTree = "<group>"; };
 		C7E1341C286F2E960010F719 /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
 		C7E1341E286F37690010F719 /* TableItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableItemView.swift; sourceTree = "<group>"; };
 		C7EF43E628AA21A700360150 /* FlashCardStackInHouse.swift.bak */ = {isa = PBXFileReference; lastKnownFileType = text; path = FlashCardStackInHouse.swift.bak; sourceTree = "<group>"; };
-		C7EF43EB28AA418100360150 /* CloundData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloundData.swift; sourceTree = "<group>"; };
+		C7EF43EB28AA418100360150 /* CloudData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudData.swift; sourceTree = "<group>"; };
 		C7EF43ED28AA5BC200360150 /* cardsDemo.csv */ = {isa = PBXFileReference; lastKnownFileType = text; path = cardsDemo.csv; sourceTree = "<group>"; };
 		C7EF43EF28AA5BD400360150 /* cardsDemo.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = cardsDemo.json; sourceTree = "<group>"; };
 		C7EF43F128AA674100360150 /* StackManagerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StackManagerView.swift; sourceTree = "<group>"; };
@@ -280,6 +295,7 @@
 			isa = PBXGroup;
 			children = (
 				C75C95A4285B05F600A24FD7 /* Vibration.swift */,
+				C7E06B3C28B9F54F00F8D19E /* AnimatableGradient.swift */,
 				C751F030285C65C200FF197A /* FlipEffect.swift */,
 				C751F035286206F600FF197A /* MicrophoneMonitor.swift */,
 				C7CF3A1A28647FDF0083F55B /* SoundClassfier.swift */,
@@ -291,6 +307,7 @@
 				C76803602872C3AE004E5837 /* DateUtils.swift */,
 				C70D110A287494A1003A9899 /* RandomArray.swift */,
 				C7A4794128897C87006A7285 /* polar.swift */,
+				C7E06B3928B9148F00F8D19E /* HexColor.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -337,13 +354,16 @@
 			isa = PBXGroup;
 			children = (
 				C79772592858BE530068BBC2 /* MemoView.swift */,
-				C7DB2F26286AE9AB005C9519 /* CardView.swift */,
 				C751F02E285B6CC200FF197A /* CardStackView.swift */,
+				C7DB2F26286AE9AB005C9519 /* CardView.swift */,
 				C72A6FFC2862F7BE00C2B8DD /* RespiratoryView.swift.bak */,
 				C70D110D28756148003A9899 /* RespiratoryDemoView.swift */,
 				C70D10FA287473E8003A9899 /* GuideView.swift */,
 				C751F037286207DE00FF197A /* MicView.swift */,
 				C768035D2872C057004E5837 /* FinishView.swift */,
+				C71D202028B8DC96005038B5 /* DispresionCircleView.swift */,
+				C71D202328B9054F005038B5 /* WaveView.swift */,
+				C7E06B3628B9142400F8D19E /* WaveSeaView.swift */,
 			);
 			path = MemoView;
 			sourceTree = "<group>";
@@ -438,7 +458,7 @@
 		C7DB2F29286AEDE6005C9519 /* Model */ = {
 			isa = PBXGroup;
 			children = (
-				C7DB2F2A286AEDFE005C9519 /* FlashCard.swift */,
+				C7DB2F2A286AEDFE005C9519 /* FlashCard.swift.bak */,
 				C7EF43ED28AA5BC200360150 /* cardsDemo.csv */,
 				C7EF43EF28AA5BD400360150 /* cardsDemo.json */,
 				C7614A6628702DC60088E04A /* TaskItem.swift */,
@@ -446,7 +466,7 @@
 				C783B316286DC6A80024D5A6 /* FlashCardStack.swift */,
 				C7EF43E628AA21A700360150 /* FlashCardStackInHouse.swift.bak */,
 				C7E1341C286F2E960010F719 /* User.swift */,
-				C7EF43EB28AA418100360150 /* CloundData.swift */,
+				C7EF43EB28AA418100360150 /* CloudData.swift */,
 				C7EF43F328AB77E200360150 /* AirMemoModel.xcdatamodeld */,
 				C7439A9D28B23E4B005446B0 /* TaskFactory.swift */,
 			);
@@ -649,6 +669,7 @@
 				C7EF43F728AB83E100360150 /* StackAppendView.swift in Sources */,
 				C783B30E286DBC6B0024D5A6 /* ReadSize.swift in Sources */,
 				C70D11052874806B003A9899 /* Blob.swift in Sources */,
+				C7E06B3A28B9148F00F8D19E /* HexColor.swift in Sources */,
 				C7A4794228897C87006A7285 /* polar.swift in Sources */,
 				C72A6FFD2862F7BE00C2B8DD /* RespiratoryView.swift.bak in Sources */,
 				C768035E2872C058004E5837 /* FinishView.swift in Sources */,
@@ -659,11 +680,13 @@
 				C7EF43FD28AE5A9700360150 /* Buttons.swift in Sources */,
 				C79364C628587E1A0072AB9C /* HomeView.swift in Sources */,
 				C7E1341D286F2E960010F719 /* User.swift in Sources */,
+				C71D202428B9054F005038B5 /* WaveView.swift in Sources */,
 				C79364C92858866C0072AB9C /* HeroItemView.swift in Sources */,
 				C70D110228747AEF003A9899 /* AnimatableCGPointVector.swift in Sources */,
 				C76803612872C3AF004E5837 /* DateUtils.swift in Sources */,
 				C76803642872C9E3004E5837 /* SingleDataView.swift in Sources */,
 				C7CF3A1B28647FDF0083F55B /* SoundClassfier.swift in Sources */,
+				C7E06B3D28B9F54F00F8D19E /* AnimatableGradient.swift in Sources */,
 				C751F031285C65C200FF197A /* FlipEffect.swift in Sources */,
 				C751F036286206F600FF197A /* MicrophoneMonitor.swift in Sources */,
 				C70D111728758004003A9899 /* CardTypeinMarkdownView.swift in Sources */,
@@ -671,8 +694,9 @@
 				C7439A9828B224B8005446B0 /* UIDebugView.swift in Sources */,
 				C7C75A5F286B39A100B184EA /* CommunityView.swift in Sources */,
 				C7834360286DE2A70055B5BC /* StackItemLargeView.swift in Sources */,
-				C7DB2F2B286AEDFE005C9519 /* FlashCard.swift in Sources */,
+				C7DB2F2B286AEDFE005C9519 /* FlashCard.swift.bak in Sources */,
 				C7A4794828897D1D006A7285 /* RespiratoryPhaseClassfier.mlpackage in Sources */,
+				C7E06B3728B9142400F8D19E /* WaveSeaView.swift in Sources */,
 				C79364B328587C5C0072AB9C /* ContentView.swift in Sources */,
 				C7439A9E28B23E4B005446B0 /* TaskFactory.swift in Sources */,
 				C75C95A5285B05F600A24FD7 /* Vibration.swift in Sources */,
@@ -682,7 +706,8 @@
 				C7439AA128B279DA005446B0 /* TaskView.swift in Sources */,
 				C7EF43E728AA21A700360150 /* FlashCardStackInHouse.swift.bak in Sources */,
 				C70D111128757E87003A9899 /* ModelDebugView.swift in Sources */,
-				C7EF43EC28AA418100360150 /* CloundData.swift in Sources */,
+				C71D202128B8DC96005038B5 /* DispresionCircleView.swift in Sources */,
+				C7EF43EC28AA418100360150 /* CloudData.swift in Sources */,
 				C70D111A2875836F003A9899 /* SplitSentenceView.swift in Sources */,
 				C75A6706286D9C53004C66C5 /* FlexView.swift.bak in Sources */,
 				C76803672872E022004E5837 /* Icon.swift in Sources */,
@@ -708,8 +733,11 @@
 				C7C75A63286B39E100B184EA /* MeView.swift in Sources */,
 				C79772542858AB630068BBC2 /* TaskItemView.swift in Sources */,
 				C7439AA228B279DA005446B0 /* TaskView.swift in Sources */,
+				C7E06B3828B9142400F8D19E /* WaveSeaView.swift in Sources */,
 				C70D110028747A7D003A9899 /* BlobShape.swift in Sources */,
+				C71D202228B8DC96005038B5 /* DispresionCircleView.swift in Sources */,
 				C783B31C286DCC590024D5A6 /* FlashCardStackMiniView.swift in Sources */,
+				C7E06B3E28B9F54F00F8D19E /* AnimatableGradient.swift in Sources */,
 				C7439A9F28B23E4B005446B0 /* TaskFactory.swift in Sources */,
 				C72A6FFE2862F7BE00C2B8DD /* RespiratoryView.swift.bak in Sources */,
 				C783B30C286DBBD80024D5A6 /* FlexView.swift in Sources */,
@@ -724,6 +752,7 @@
 				C79364C728587E1A0072AB9C /* HomeView.swift in Sources */,
 				C79364CA2858866C0072AB9C /* HeroItemView.swift in Sources */,
 				C783B30F286DBC6B0024D5A6 /* ReadSize.swift in Sources */,
+				C7E06B3B28B9148F00F8D19E /* HexColor.swift in Sources */,
 				C70D111228757E87003A9899 /* ModelDebugView.swift in Sources */,
 				C76803622872C3AF004E5837 /* DateUtils.swift in Sources */,
 				C7C75A60286B39A100B184EA /* CommunityView.swift in Sources */,
@@ -735,6 +764,7 @@
 				C783B318286DC6A80024D5A6 /* FlashCardStack.swift in Sources */,
 				C79364B428587C5C0072AB9C /* ContentView.swift in Sources */,
 				C70D111828758004003A9899 /* CardTypeinMarkdownView.swift in Sources */,
+				C71D202528B9054F005038B5 /* WaveView.swift in Sources */,
 				C7A4794328897C87006A7285 /* polar.swift in Sources */,
 				C70D111B2875836F003A9899 /* SplitSentenceView.swift in Sources */,
 				C76803652872C9E3004E5837 /* SingleDataView.swift in Sources */,
