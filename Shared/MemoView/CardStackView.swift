@@ -17,6 +17,8 @@ struct CardStackView: View {
   
   @Binding var currentIndex: Int
   
+  @Binding var respiratoryState: RespiratoryState
+  
   
   @State var isSelecting = false  // 是否进入卡片划走的阈值
   @State var isSwitching = false  // 卡片动画动画触发
@@ -31,7 +33,7 @@ struct CardStackView: View {
   
   var remeberHook: ((_ days: Int) -> Void)?
   var forgetHook: (() -> Void)?
- 
+  
   
   
   // 处理下一张
@@ -82,7 +84,7 @@ struct CardStackView: View {
     task.currentIndex = currentIndex
     TaskFactory.updateSingleTask(task)
     try? currentCard.viewContext.save()
-
+    
   }
   
   
@@ -106,6 +108,8 @@ struct CardStackView: View {
     DragGesture(minimumDistance: 20)
       .updating($dragTransition) {
         value, state, transaction in
+        
+        guard respiratoryState != .excess else { return }
         
         state = value.translation
         
@@ -167,8 +171,15 @@ struct CardStackView: View {
               // +2：下两张卡片，旋转 8 度叠放在底部，不透明度为 0
               
               CardInHouseView(cardInHouse: card.cardInHouse)
+                .overlay {
+                  if respiratoryState == .excess {
+                    RoundedRectangle(cornerRadius: 24).padding(24)
+                    .foregroundColor(.white.opacity(0.9))
+                    .transition(.opacity)
+                  }
+                }
               
-                .disabled(card.index == currentIndex + 1)
+                .disabled(card.index == currentIndex + 1 || respiratoryState == .excess)
                 .rotationEffect( {
                   if (card.index <= self.currentIndex - 1) { return .degrees(-12) }
                   if (card.index == self.currentIndex) { return .degrees(self.dragTransition.width / 15)}
@@ -194,6 +205,8 @@ struct CardStackView: View {
                   self.isSwitching = (value.width == 0)
                   self.isSelecting = abs(value.width) <= self.sensitivity ? false : true
                 }
+              
+              
             }
           }
         }

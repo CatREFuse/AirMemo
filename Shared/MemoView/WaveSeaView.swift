@@ -14,7 +14,7 @@ struct WaveSeaView: View {
   
 //  @Binding var color: Color
   
-  var color = Color(0xD4F6FF)
+  @State var color = Color(0xD4F6FF)
   
   @Binding var state: RespiratoryState
   
@@ -22,13 +22,18 @@ struct WaveSeaView: View {
     LinearGradient(gradient: Gradient(colors: [.white, color]), startPoint: .top, endPoint: .bottom)
   }
   
+  @State var hueAngle: Double = 0
+  @State var saturation: Double = 1
+  
 //  @Binding var linearGradient: LinearGradient
 
 
   var body: some View {
     let duration = state.duration
     ZStack {
-      color
+      Rectangle().foregroundColor(.white)
+        .colorMultiply(color)
+        .ignoresSafeArea()
       WaveView(strength: 50, wavelength: 50, duration: duration, mutationRate: 5, fillContent: linearGradient)
         .offset(y: -160)
         .opacity(0.9)
@@ -60,9 +65,18 @@ struct WaveSeaView: View {
       
       
     }
-    .hueRotation(.degrees(state.hue))
+    .hueRotation(.degrees(hueAngle))
+//    .hueRotation(.degrees(-198))
+//    .saturation(saturation)
+   
     .drawingGroup()
     .ignoresSafeArea()
+    .onChange(of: state) { state in
+      withAnimation(.linear(duration: 0.5)) {
+        hueAngle = state.hue
+        saturation = state == .excess ? 8 : 1
+      }
+    }
     
   }
 }

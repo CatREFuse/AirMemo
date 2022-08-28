@@ -14,10 +14,11 @@ struct UIDebugView: View {
   
   @State var showToast = false
   @State var showText: String = "运行完毕"
+  @State var state: RespiratoryState = .fit
   
   var body: some View {
     ScrollView {
-      VStack {
+      VStack(spacing: 16) {
         HStack(spacing: 16) {
           
           Button(action: {
@@ -34,6 +35,11 @@ struct UIDebugView: View {
             showToast = true
           }) {
             ToolItem(iconName: "bx-history", title: "重新生成任务")
+          }
+        }
+        HStack(spacing: 16) {
+          NavigationLink(destination: RPMView(respiratoryState: $state,debugMode: true)) {
+            ToolItem(iconName: "user-4-line", title: "呼吸调试")
           }
         }
       }

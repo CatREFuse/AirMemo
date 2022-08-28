@@ -61,13 +61,13 @@ struct MemoView: View {
         cards: cards,
         task: $task,
         currentIndex: $currentIndex,
+        respiratoryState: $respiratoryState,
         isFinished: $isFinished,
         remeberHook: { days in
           withAnimation(.easeInOut) {
             timingMessage.message = "+ \(days)天"
             timingMessage.color = .green
           }
-          
         },
         forgetHook: {
           withAnimation(.easeInOut){
@@ -77,8 +77,7 @@ struct MemoView: View {
         }
       )
       
-      // 背景颜色
-      //      Color("BgBase").ignoresSafeArea()
+
       
       WaveSeaView(state: $respiratoryState)
         .onTapGesture {
@@ -86,17 +85,19 @@ struct MemoView: View {
             respiratoryState = .faster
           }
         }
+  
       
-      // 呼吸指示区域
-      RespiratoryDemoView(respiratoryState: $respiratoryState)
-        .offset(y: isFinished ? UIScreen.main.bounds.height / 2 : 0)
+        VStack {
+          Spacer()
+          RPMView(respiratoryState: $respiratoryState)
+        }
         .opacity(isFinished ? 0 : 1)
+      
       
       // 卡片堆叠区域
       VStack {
         
         // 退出    菜单
-        
         ZStack{
           HStack() {
             
@@ -147,7 +148,6 @@ struct MemoView: View {
               .font(.custom("Montserrat-Medium", size: 17))
           }
         }
-        //        .frame(minHeight: 52)
         .padding(.horizontal, 24)
         
         
@@ -161,42 +161,6 @@ struct MemoView: View {
           cardStackView
           
         }
-      }
-      
-      
-      
-      
-      
-      // 滑动手势指示
-      Group{
-        Circle()
-          .foregroundColor(.green)
-          .overlay {
-            HStack {
-              Spacer()
-              Text("记住")
-                .foregroundColor(.white)
-                .font(.system(size: 16, weight: .bold, design: .default))
-            }.padding()
-            
-          }
-          .offset(x: -UIScreen.main.bounds.width - dragTranstion.x / 4, y: 0)
-          .animation(.easeInOut(duration: 0.2), value: dragTranstion.x)
-        
-        Circle()
-          .foregroundColor(.red)
-          .overlay {
-            HStack {
-              
-              Text("忘记")
-                .foregroundColor(.white)
-                .font(.system(size: 16, weight: .bold, design: .default))
-              Spacer()
-            }.padding()
-            
-          }
-          .offset(x: UIScreen.main.bounds.width - dragTranstion.x / 4, y: 0)
-          .animation(.easeInOut(duration: 0.2), value: dragTranstion.x)
       }
       
     }
